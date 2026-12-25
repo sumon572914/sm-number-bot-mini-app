@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: sm-number-bot-api
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: "python app.py"
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ZENEX_API_KEY
+        sync: false
+      - key: IVAS_API_KEY
+        sync: false
