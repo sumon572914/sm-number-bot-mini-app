@@ -405,6 +405,33 @@
   if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
   function haptic(){ if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.impactOccurred("light"); }catch(e){} } }
 
+  /* ===== Backend API config =====
+     API_BASE খালি = demo mode. Backend deploy হলে এখানে Render URL বসান,
+     যেমন "https://sm-number-bot-api.onrender.com" — তখন আসল mode চালু হবে। */
+  var API_BASE = "https://mahmudasumon6662-voltex.e8m.zero-bot.org";
+  var REAL = !!API_BASE;
+  function api(path, opts){
+    opts = opts || {};
+    opts.headers = { "Content-Type":"application/json",
+      "X-Telegram-Init-Data": (tg && tg.initData) || "" };
+    return fetch(API_BASE + path, opts).then(function(r){
+      if (!r.ok) throw new Error("API " + r.status);
+      return r.json();
+    });
+  }
+  function loadRealCountries(){
+    ["live","premium"].forEach(function(mode){
+      api("/api/countries?type=" + mode).then(function(d){
+        DATA[mode] = (d.countries || []).map(function(c){
+          return { name:c.name, flag:c.flag, dial:c.dial, digits:15,
+            ranges:(c.ranges || []).map(function(r){
+              return [r.range, r.stock, r.traffic]; }) };
+        });
+        if (state.mode === mode) renderCountries();
+      }).catch(function(){ toast("Server-এ যোগাযোগ হচ্ছে না"); });
+    });
+  }
+
   /* Demo catalogue — replaced by live bot data once the backend is connected */
   var DATA = {
     live: [
@@ -535,7 +562,7 @@
     $("rangeSub").textContent = "+" + state.country.dial + " • " +
       (state.mode === "live" ? "LIVE NUMBER" : "PREMIUM WhatsApp") + " • Choose a range";
     $("rangeList").innerHTML = state.country.ranges.map(function(r){
-      var label = state.country.dial + r[0];
+      var label = REAL ? r[0] : state.country.dial + r[0];
       return '<div class="rcard"><div class="rinfo">' +
         '<div class="rnum mono">+' + label + '••••••</div>' +
         '<div class="rmeta">' + trafficPill(r[2]) + '<span>' + r[1] + ' in stock</span></div></div>' +
@@ -563,9 +590,7 @@
     }
     return set.map(function(n){ return { number:n, otp:null }; });
   }
-  function takeNumbers(range){
-    state.range = range;
-    state.numbers = freshSet();
+  function showNumbers(){
     state.secondsLeft = 600;
     state.numbers.forEach(function(item){
       state.history.unshift({ number:item.number, country:state.country.name,
@@ -576,9 +601,26 @@
     $("numTitle").textContent = state.country.name + " Numbers";
     $("numSub").textContent = (state.mode === "live" ? "LIVE NUMBER" : "PREMIUM WhatsApp") +
       " • Waiting for OTP…";
-    $("lockRange").textContent = "+" + state.country.dial + range + "••••••";
-    renderNumbers(); renderHistory(); startTimer();
+    $("lockRange").textContent = "+" + (REAL ? state.range : state.country.dial + state.range) + "••••••";
+    renderNumbers(); renderHistory(); startTimer(); startOtpPoll();
     show("numbers");
+  }
+  function takeNumbers(range){
+    state.range = range;
+    if (REAL) {
+      toast("Number নেওয়া হচ্ছে…");
+      api("/api/allocate", { method:"POST", body: JSON.stringify(
+        { type:state.mode, country:state.country.dial, range:range }) })
+      .then(function(d){
+        if (!d.numbers || !d.numbers.length) { toast(d.message || "এই range-এ number নাই"); return; }
+        state.numbers = d.numbers.map(function(n){ return { number:n, otp:null }; });
+        showNumbers(); toast(state.numbers.length + " numbers ready — same range");
+        if (d.message) toast(d.message);
+      }).catch(function(){ toast("Server error — আবার চেষ্টা করুন"); });
+      return;
+    }
+    state.numbers = freshSet();
+    showNumbers();
     toast("3 numbers ready — same range");
   }
   function fmtTime(s){
@@ -614,6 +656,21 @@
     document.querySelectorAll("[data-change]").forEach(function(b){
       b.addEventListener("click", function(){
         var i = +b.getAttribute("data-change");
+        if (REAL) {
+          api("/api/change", { method:"POST", body: JSON.stringify(
+            { type:state.mode, range:state.range }) })
+          .then(function(d){
+            var fresh = (d.numbers || []).filter(function(n){
+              return !state.numbers.some(function(x){ return x.number === n; }); });
+            if (!fresh.length) { toast(d.message || "এই range-এ আর number নাই"); return; }
+            state.numbers[i] = { number:fresh[0], otp:null };
+            state.history.unshift({ number:fresh[0], country:state.country.name,
+              flag:state.country.flag, mode:state.mode, when:"Just now" });
+            haptic(); renderNumbers(); renderHistory();
+            toast("New number — same range +" + state.range);
+          }).catch(function(){ toast("Server error"); });
+          return;
+        }
         var n;
         do { n = makeNumber(); }
         while (state.numbers.some(function(x){ return x.number === n; }));
@@ -645,6 +702,16 @@
   }
   $("changeAll").addEventListener("click", function(){
     if (!state.country) return;
+    if (REAL) {
+      api("/api/change", { method:"POST", body: JSON.stringify(
+        { type:state.mode, range:state.range }) })
+      .then(function(d){
+        if (!d.numbers || !d.numbers.length) { toast(d.message || "এই range-এ number নাই"); return; }
+        state.numbers = d.numbers.map(function(n){ return { number:n, otp:null }; });
+        showNumbers(); toast(state.numbers.length + " new numbers — same range");
+      }).catch(function(){ toast("Server error"); });
+      return;
+    }
     state.numbers = freshSet();
     state.secondsLeft = 600;
     state.numbers.forEach(function(item){
@@ -696,6 +763,32 @@
     copyText("https://t.me/sm_method_channel", "Invite link copied");
   });
 
+  var otpPoll = null;
+  function startOtpPoll(){
+    clearInterval(otpPoll);
+    if (!REAL) return;
+    otpPoll = setInterval(function(){
+      state.numbers.forEach(function(item){
+        if (item.otp) return;
+        api("/api/otp?type=" + state.mode + "&number=" +
+            encodeURIComponent(item.number)).then(function(d){
+          if (d.otp && !item.otp) {
+            item.otp = d.otp; renderNumbers();
+            toast("OTP received: " + d.otp);
+            if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
+          }
+        }).catch(function(){});
+      });
+    }, 5000);
+  }
+  if (REAL) {
+    var demoBadge = document.querySelector(".demo");
+    if (demoBadge) demoBadge.style.display = "none";
+    var demoNote = document.querySelector(".demonote");
+    if (demoNote) demoNote.style.display = "none";
+    var sim = $("simOtp"); if (sim) sim.style.display = "none";
+    loadRealCountries();
+  }
   renderCountries();
   renderHistory();
 })();
