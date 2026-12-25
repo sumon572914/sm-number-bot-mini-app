@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>SM Number Bot — Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9eff5; --card:#ffffff; --card2:#f2f6fa; --ink:#10202f; --muted:#64798c;
+    --line:#dde7ef; --blue:#1d9bf0; --blue2:#0f7fc4; --green:#18b26b; --amber:#f59e0b;
+    --red:#e5484d; --nav:rgba(255,255,255,.92);
+    --shadow:0 10px 30px rgba(16,42,67,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b141d; --card:#16232f; --card2:#1c2d3d; --ink:#eef6fc; --muted:#93a9bb;
+      --line:#26394a; --blue:#2aabee; --blue2:#1d8fd1; --nav:rgba(18,30,42,.94);
+      --shadow:0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope","Hind Siliguri",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button{cursor:pointer;border:0;background:none;color:inherit}
+  .bn{font-family:"Hind Siliguri","Manrope",sans-serif}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* phone column */
+  .app{max-width:480px;margin:0 auto;min-height:100dvh;position:relative;
+    background:var(--bg);padding:0 16px 112px}
+  @media(min-width:560px){
+    body{background:
+      radial-gradient(700px 420px at 15% -5%,rgba(42,171,238,.22),transparent 60%),
+      radial-gradient(700px 420px at 90% 110%,rgba(24,178,107,.16),transparent 60%),var(--bg)}
+    .app{border-left:1px solid var(--line);border-right:1px solid var(--line);box-shadow:var(--shadow)}
+  }
+
+  /* header */
+  header{position:sticky;top:0;z-index:30;margin:0 -16px;padding:14px 16px 10px;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}
+  .hrow{display:flex;align-items:center;gap:11px}
+  .logo{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(145deg,#35b6f5,#0f7fc4);color:#fff;font-weight:800;font-size:15px;
+    box-shadow:0 8px 18px rgba(29,155,240,.35)}
+  .hname{font-weight:800;font-size:17px;line-height:1.15;display:flex;align-items:center;gap:7px}
+  .demo{font-size:10px;font-weight:800;letter-spacing:.06em;color:#8a5a00;background:#ffe3a3;
+    padding:2px 7px;border-radius:99px}
+  @media(prefers-color-scheme:dark){.demo{color:#ffd97a;background:#4a3a10}}
+  .hsub{color:var(--muted);font-size:12.5px;font-weight:600;margin-top:2px}
+  .bal{margin-left:auto;display:flex;align-items:center;gap:7px;background:var(--card);
+    border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-weight:800;font-size:14px;min-height:38px}
+  .bal .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+  /* hero */
+  .hero{margin-top:8px;border-radius:22px;padding:20px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#0f7fc4 0%,#1d9bf0 55%,#18b26b 130%)}
+  .hero::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;
+    border-radius:50%;background:rgba(255,255,255,.14)}
+  .hero::before{content:"";position:absolute;right:34px;bottom:-72px;width:130px;height:130px;
+    border-radius:50%;background:rgba(255,255,255,.10)}
+  .hero h1{margin:0;font-size:23px;line-height:1.2;font-weight:800;position:relative;z-index:1}
+  .hero p{margin:7px 0 0;font-size:14px;opacity:.92;position:relative;z-index:1}
+  .hstats{display:flex;gap:9px;margin-top:16px;position:relative;z-index:1}
+  .hstat{flex:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);
+    border-radius:14px;padding:9px 11px}
+  .hstat b{display:block;font-size:16px}
+  .hstat span{font-size:11px;font-weight:700;opacity:.88}
+
+  /* segmented */
+  .seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:16px;
+    padding:4px;margin-top:16px;gap:4px}
+  .seg button{flex:1;min-height:46px;border-radius:12px;font-weight:800;font-size:14px;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;gap:7px;transition:.18s}
+  .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 4px 14px rgba(16,42,67,.12)}
+  .seg .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 0 0 rgba(24,178,107,.5);animation:pulse 1.8s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(24,178,107,0)}100%{box-shadow:0 0 0 0 rgba(24,178,107,0)}}
+  .seg .wa{color:var(--green);font-weight:800}
+  .mode-note{margin:10px 2px 0;color:var(--muted);font-size:13px;font-weight:600}
+
+  /* search */
+  .search{margin-top:14px;display:flex;align-items:center;gap:9px;background:var(--card);
+    border:1px solid var(--line);border-radius:15px;padding:0 14px}
+  .search svg{flex:none;color:var(--muted)}
+  .search input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);
+    min-height:50px;font-size:15px;font-weight:600}
+  .search input::placeholder{color:var(--muted)}
+
+  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px}
+  .sec h2{margin:0;font-size:16px;font-weight:800}
+  .sec span{color:var(--muted);font-size:12.5px;font-weight:700}
+
+  /* country rows */
+  .list{display:grid;gap:9px}
+  .crow{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--card);
+    border:1px solid var(--line);border-radius:17px;padding:13px 14px;min-height:68px;transition:.15s}
+  .crow:active{transform:scale(.985)}
+  .flag{width:46px;height:46px;border-radius:14px;background:var(--card2);display:grid;place-items:center;
+    font-size:25px;flex:none}
+  .cinfo{flex:1;min-width:0}
+  .cname{font-weight:800;font-size:15.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ccode{color:var(--muted);font-weight:700;font-size:12.5px}
+  .cstock{color:var(--muted);font-size:12.5px;font-weight:600;margin-top:2px}
+  .pill{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:4px 8px;border-radius:99px;flex:none}
+  .pill.high{color:#0b6e3f;background:#d3f4e2}
+  .pill.med{color:#8a5a00;background:#ffe9bd}
+  .pill.low{color:#a11d21;background:#ffd9da}
+  @media(prefers-color-scheme:dark){
+    .pill.high{color:#5eeaa5;background:#123c28}.pill.med{color:#ffd97a;background:#453410}
+    .pill.low{color:#ff9a9e;background:#47191b}
+  }
+  .chev{color:var(--muted);flex:none}
+  .empty{text-align:center;color:var(--muted);font-weight:600;padding:34px 10px}
+
+  /* sub views */
+  .view{display:none}
+  .view.on{display:block;animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.view.on{animation:none}.seg .live-dot{animation:none}}
+  .back{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;
+    color:var(--blue2);min-height:40px;padding:6px 4px;margin-top:4px}
+  .vhead{display:flex;align-items:center;gap:13px;margin:2px 0 4px}
+  .vhead h2{margin:0;font-size:21px;font-weight:800}
+  .vhead p{margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:600}
+
+  /* range cards */
+  .rcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;
+    display:flex;align-items:center;gap:12px}
+  .rinfo{flex:1;min-width:0}
+  .rnum{font-size:18px;font-weight:700;letter-spacing:.02em}
+  .rmeta{color:var(--muted);font-size:12.5px;font-weight:600;margin-top:3px;
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .get{background:linear-gradient(145deg,#35b6f5,#0f7fc4);color:#fff;font-weight:800;font-size:14px;
+    border-radius:13px;padding:0 18px;min-height:46px;flex:none;
+    box-shadow:0 8px 18px rgba(29,155,240,.30)}
+  .get:active{transform:scale(.96)}
+  .get:disabled{opacity:.45;box-shadow:none}
+
+  /* active numbers */
+  .lockbar{display:flex;gap:10px;align-items:flex-start;background:var(--card);
+    border:1.5px dashed color-mix(in srgb,var(--blue) 55%,transparent);
+    border-radius:16px;padding:13px 14px;margin-top:12px}
+  .lockbar svg{color:var(--blue);flex:none;margin-top:1px}
+  .lockbar b{font-size:14px}
+  .lockbar p{margin:2px 0 0;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.45}
+  .ncard{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;margin-top:11px}
+  .ncard.got{border-color:color-mix(in srgb,var(--green) 60%,transparent)}
+  .ntop{display:flex;align-items:center;gap:9px}
+  .nidx{width:26px;height:26px;border-radius:9px;background:var(--card2);display:grid;place-items:center;
+    font-weight:800;font-size:12.5px;color:var(--muted);flex:none}
+  .number{font-size:19px;font-weight:700;letter-spacing:.01em;flex:1;min-width:0;overflow-wrap:anywhere}
+  .iconbtn{width:40px;height:40px;border-radius:12px;background:var(--card2);display:grid;place-items:center;
+    color:var(--blue2);flex:none}
+  .iconbtn:active{transform:scale(.93)}
+  .nstatus{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:700;color:var(--muted)}
+  .wait-dot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:none;
+    box-shadow:0 0 0 0 rgba(245,158,11,.5);animation:pulse 1.6s infinite}
+  .timer{margin-left:auto;font-weight:700;color:var(--muted)}
+  .otpbox{margin-top:13px;display:flex;align-items:center;gap:11px;border-radius:14px;padding:12px 14px;
+    background:#e4f7ec;border:1px solid #b7e8cb}
+  @media(prefers-color-scheme:dark){.otpbox{background:#123324;border-color:#1e5238}}
+  .otpbox small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;color:var(--green)}
+  .otpcode{font-size:24px;font-weight:700;letter-spacing:.14em}
+  .otpbox .iconbtn{margin-left:auto;background:rgba(24,178,107,.14);color:var(--green)}
+  .nactions{display:flex;gap:9px;margin-top:13px}
+  .btn{flex:1;min-height:46px;border-radius:13px;font-weight:800;font-size:14px;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px}
+  .btn.primary{background:linear-gradient(145deg,#35b6f5,#0f7fc4);color:#fff;
+    box-shadow:0 8px 18px rgba(29,155,240,.28)}
+  .btn.ghost{background:var(--card2);border:1px solid var(--line)}
+  .btn:active{transform:scale(.97)}
+  .sim{width:100%;margin-top:14px;min-height:44px;border-radius:13px;font-weight:700;font-size:13px;
+    color:var(--muted);border:1.5px dashed var(--line)}
+
+  /* wallet / support */
+  .wcard{border-radius:22px;padding:20px;color:#fff;margin-top:14px;
+    background:linear-gradient(135deg,#123a56,#0f7fc4 70%,#1d9bf0)}
+  .wcard small{font-weight:700;opacity:.85;font-size:12.5px}
+  .wbal{font-size:34px;font-weight:800;margin-top:4px}
+  .methods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
+  .method{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 8px;
+    font-weight:800;font-size:14px;text-align:center;min-height:64px}
+  .method span{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:3px}
+  .scard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:11px}
+  .scard h3{margin:0 0 5px;font-size:15.5px;font-weight:800}
+  .scard p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55}
+  .scard a{color:var(--blue2);font-weight:800;text-decoration:none}
+  details.scard summary{font-weight:800;font-size:15px;cursor:pointer;min-height:36px;
+    display:flex;align-items:center}
+  details.scard ol{margin:8px 0 2px;padding-left:20px;color:var(--muted);
+    font-size:13.5px;font-weight:600;line-height:1.7}
+  .hist-row{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);
+    border-radius:15px;padding:12px 14px;margin-top:9px}
+  .hist-row .number{font-size:15.5px}
+  .hist-row small{color:var(--muted);font-weight:700;display:block;margin-top:1px}
+
+  /* bottom nav */
+  nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:40;
+    background:var(--nav);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+    display:flex;padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  nav button{flex:1;min-height:52px;border-radius:14px;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:3px;font-size:11px;font-weight:800;color:var(--muted);position:relative}
+  nav button.on{color:var(--blue2)}
+  nav .badge{position:absolute;top:5px;right:calc(50% - 24px);background:var(--red);color:#fff;
+    font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+
+  [hidden]{display:none!important}
+  .demonote{display:flex;gap:9px;align-items:flex-start;margin-top:12px;border-radius:15px;
+    padding:12px 14px;background:#fff3d6;border:1px solid #f2d98c;color:#6d4c00;
+    font-size:13px;font-weight:600;line-height:1.5}
+  @media(prefers-color-scheme:dark){.demonote{background:#3d2f0d;border-color:#6b5416;color:#ffd97a}}
+  .demonote svg{flex:none;margin-top:1px}
+  .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);z-index:60;
+    background:#10202f;color:#fff;font-weight:700;font-size:13.5px;padding:12px 18px;border-radius:99px;
+    opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 40px);text-align:center;
+    box-shadow:0 14px 34px rgba(0,0,0,.3)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="hrow">
+      <div class="logo">SM</div>
+      <div>
+        <div class="hname">SM Number Bot <span class="demo">DEMO</span></div>
+        <div class="hsub">Virtual Number &bull; OTP Service</div>
+      </div>
+      <button class="bal" id="balBtn" aria-label="Balance"><span class="dot"></span><span id="balAmt">৳0</span></button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section class="view on" id="view-home">
+    <div class="hero">
+      <h1>Get a number in seconds</h1>
+      <p class="bn">Country বেছে number নিন — OTP এখানেই আসবে।</p>
+      <div class="hstats">
+        <div class="hstat"><b id="statCountries">10</b><span>Countries</span></div>
+        <div class="hstat"><b id="statStock">—</b><span>Numbers ready</span></div>
+        <div class="hstat"><b>3</b><span>Same-range set</span></div>
+      </div>
+    </div>
+
+    <div class="demonote bn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+      <span><b>Demo design</b> — আসল bot-এর number, stock আর OTP এখনো জোড়া হয়নি, তাই এখান থেকে এখন আসল number নেওয়া যাবে না। Design ঠিক হলে bot backend-এর সাথে জোড়া হবে।</span>
+    </div>
+
+    <div class="seg" role="tablist" aria-label="Number type">
+      <button id="segLive" class="on" role="tab" aria-selected="true"><span class="live-dot"></span>LIVE NUMBER</button>
+      <button id="segPremium" role="tab" aria-selected="false">PREMIUM <span class="wa">WhatsApp</span></button>
+    </div>
+    <p class="mode-note bn" id="modeNote">LIVE NUMBER — সব service-এর জন্য number নিন।</p>
+
+    <label class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search country…" autocomplete="off">
+    </label>
+
+    <div class="sec"><h2>Choose Country</h2><span id="countryCount"></span></div>
+    <div class="list" id="countryList"></div>
+    <div class="empty" id="noCountry" hidden>No country found.</div>
+  </section>
+
+  <!-- RANGES -->
+  <section class="view" id="view-ranges">
+    <button class="back" data-go="home">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+      Back
+    </button>
+    <div class="vhead">
+      <div class="flag" id="rangeFlag">🌍</div>
+      <div>
+        <h2 id="rangeTitle">Country</h2>
+        <p id="rangeSub">Choose a range</p>
+      </div>
+    </div>
+    <p class="mode-note bn" style="margin:8px 2px 14px">একটা range বাছলে ওই range-এরই ৩টা number আসবে। Change করলেও একই range থাকবে।</p>
+    <div class="list" id="rangeList"></div>
+  </section>
+
+  <!-- ACTIVE NUMBERS -->
+  <section class="view" id="view-numbers">
+    <button class="back" data-go="ranges">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+      Ranges
+    </button>
+    <div class="vhead">
+      <div class="flag" id="numFlag">🌍</div>
+      <div>
+        <h2 id="numTitle">Your Numbers</h2>
+        <p id="numSub">Waiting for OTP…</p>
+      </div>
+    </div>
+    <div class="lockbar">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <div>
+        <b>Range locked: <span class="mono" id="lockRange">—</span></b>
+        <p class="bn">৩টা number-ই এই range-এর। যতবার Change Number দিবেন, প্রতিবার এই range-এরই নতুন number আসবে।</p>
+      </div>
+    </div>
+    <div id="numberCards"></div>
+    <div class="nactions" style="margin-top:16px">
+      <button class="btn primary" id="changeAll">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>
+        Change All 3
+      </button>
+      <button class="btn ghost" id="cancelAll">Cancel</button>
+    </div>
+    <button class="sim bn" id="simOtp">Demo: OTP আসলে কেমন দেখাবে — টেস্ট করুন</button>
+  </section>
+
+  <!-- MY NUMBERS / HISTORY -->
+  <section class="view" id="view-history">
+    <div class="sec" style="margin-top:14px"><h2>My Numbers</h2><span id="histCount"></span></div>
+    <div id="activeSummary"></div>
+    <div class="sec"><h2>History</h2></div>
+    <div id="historyList"></div>
+    <div class="empty bn" id="noHistory">এখনো কোনো number নেওয়া হয়নি।<br>Home থেকে country বেছে number নিন।</div>
+  </section>
+
+  <!-- WALLET -->
+  <section class="view" id="view-wallet">
+    <div class="wcard">
+      <small>MY BALANCE</small>
+      <div class="wbal" id="walletBal">৳0</div>
+      <small class="bn">Premium number নিতে balance লাগবে।</small>
+    </div>
+    <div class="sec"><h2>Add Balance</h2></div>
+    <div class="methods">
+      <button class="method" data-pay="bKash">bKash<span>Send Money</span></button>
+      <button class="method" data-pay="Nagad">Nagad<span>Send Money</span></button>
+      <button class="method" data-pay="Binance">Binance<span>USDT</span></button>
+    </div>
+    <div class="scard">
+      <h3>Invite Friend</h3>
+      <p class="bn">বন্ধুকে invite করলে প্রতি invite-এ bonus balance পাবেন।</p>
+      <button class="btn primary" id="inviteBtn" style="width:100%;margin-top:13px">Copy Invite Link</button>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="view" id="view-support">
+    <div class="sec" style="margin-top:14px"><h2>Support</h2></div>
+    <div class="scard">
+      <h3>SM Method Channel</h3>
+      <p class="bn">Update, stock news আর support-এর জন্য channel-এ join করুন।</p>
+      <p style="margin-top:10px"><a href="https://t.me/sm_method_channel" target="_blank" rel="noopener">t.me/sm_method_channel</a></p>
+    </div>
+    <div class="scard">
+      <h3 class="bn">OTP আসছে না?</h3>
+      <p class="bn">Traffic HIGH range বাছুন, ২–৩ মিনিট অপেক্ষা করুন। তবু না এলে Change Number দিয়ে একই range-এর নতুন number নিন।</p>
+    </div>
+    <details class="scard">
+      <summary class="bn">Owner: Bot-এ Mini App সেট করা</summary>
+      <ol class="bn">
+        <li>এই page-টা একটা HTTPS link-এ রাখুন (hosting)।</li>
+        <li>BotFather → আপনার bot → Bot Settings → Menu Button → ওই HTTPS link বসান।</li>
+        <li>অথবা <span class="mono">app.py</span>-তে WebApp বাটন যোগ করুন — চাপলেই Telegram-এর ভিতরে এই Mini App খুলবে।</li>
+        <li>আসল number/OTP চালু করতে page-টাকে bot-এর backend-এর সাথে জোড়া দিতে হবে; এখন এটা demo design।</li>
+      </ol>
+    </details>
+  </section>
+</div>
+
+<nav aria-label="Main">
+  <button data-nav="home" class="on">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+    Home
+  </button>
+  <button data-nav="history">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+    My Numbers
+    <span class="badge" id="navBadge" hidden>3</span>
+  </button>
+  <button data-nav="wallet">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="15" r="1" fill="currentColor"/></svg>
+    Wallet
+  </button>
+  <button data-nav="support">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 0-9 9"/><path d="M21 3v6h-6"/><path d="M12 8v4l3 2"/></svg>
+    Support
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  /* Telegram Mini App init (no-op outside Telegram) */
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
+  function haptic(){ if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.impactOccurred("light"); }catch(e){} } }
+
+  /* Demo catalogue — replaced by live bot data once the backend is connected */
+  var DATA = {
+    live: [
+      {name:"Bangladesh", flag:"🇧🇩", dial:"880", digits:13, ranges:[["17",412,"high"],["18",356,"high"],["19",289,"high"],["16",174,"med"],["13",96,"med"]]},
+      {name:"India", flag:"🇮🇳", dial:"91", digits:12, ranges:[["98",388,"high"],["97",241,"high"],["63",158,"med"],["70",87,"med"]]},
+      {name:"Indonesia", flag:"🇮🇩", dial:"62", digits:13, ranges:[["812",302,"high"],["813",219,"high"],["857",131,"med"]]},
+      {name:"Vietnam", flag:"🇻🇳", dial:"84", digits:11, ranges:[["96",264,"high"],["97",198,"high"],["86",112,"med"]]},
+      {name:"Pakistan", flag:"🇵🇰", dial:"92", digits:12, ranges:[["30",176,"med"],["32",143,"med"],["34",74,"low"]]},
+      {name:"Philippines", flag:"🇵🇭", dial:"63", digits:12, ranges:[["91",187,"med"],["95",129,"med"],["99",63,"low"]]},
+      {name:"Nigeria", flag:"🇳🇬", dial:"234", digits:13, ranges:[["80",154,"med"],["81",121,"med"],["90",58,"low"]]},
+      {name:"Myanmar", flag:"🇲🇲", dial:"95", digits:11, ranges:[["9",118,"med"],["7",52,"low"]]},
+      {name:"Kenya", flag:"🇰🇪", dial:"254", digits:12, ranges:[["7",96,"med"],["1",41,"low"]]},
+      {name:"Benin", flag:"🇧🇯", dial:"229", digits:11, ranges:[["9",84,"med"],["6",37,"low"]]}
+    ],
+    premium: [
+      {name:"Bangladesh", flag:"🇧🇩", dial:"880", digits:13, ranges:[["17",96,"high"],["18",71,"high"],["19",48,"med"]]},
+      {name:"India", flag:"🇮🇳", dial:"91", digits:12, ranges:[["98",83,"high"],["97",57,"med"]]},
+      {name:"Indonesia", flag:"🇮🇩", dial:"62", digits:13, ranges:[["812",64,"high"],["813",39,"med"]]},
+      {name:"Vietnam", flag:"🇻🇳", dial:"84", digits:11, ranges:[["96",52,"med"],["97",34,"med"]]},
+      {name:"Philippines", flag:"🇵🇭", dial:"63", digits:12, ranges:[["91",29,"low"]]},
+      {name:"Nigeria", flag:"🇳🇬", dial:"234", digits:13, ranges:[["80",23,"low"]]}
+    ]
+  };
+
+  var state = {
+    mode:"live", country:null, range:null, numbers:[], history:[], secondsLeft:600, timer:null
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+  function copyText(text, msg){
+    function done(){ toast(msg); haptic(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  }
+  function trafficPill(level){
+    if (level === "high") return '<span class="pill high">Traffic HIGH</span>';
+    if (level === "med")  return '<span class="pill med">Traffic MEDIUM</span>';
+    return '<span class="pill low">Traffic LOW</span>';
+  }
+  function stockOf(c){ return c.ranges.reduce(function(s,r){ return s + r[1]; }, 0); }
+  function bestTraffic(c){
+    if (c.ranges.some(function(r){ return r[2] === "high"; })) return "high";
+    if (c.ranges.some(function(r){ return r[2] === "med"; })) return "med";
+    return "low";
+  }
+
+  /* ---------- views ---------- */
+  function show(view){
+    ["home","ranges","numbers","history","wallet","support"].forEach(function(v){
+      $("view-" + v).classList.toggle("on", v === view);
+    });
+    var navFor = {home:"home", ranges:"home", numbers:"history", history:"history", wallet:"wallet", support:"support"};
+    document.querySelectorAll("nav button").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-nav") === navFor[view]);
+    });
+    window.scrollTo({top:0});
+  }
+  document.querySelectorAll("nav button").forEach(function(b){
+    b.addEventListener("click", function(){ haptic(); show(b.getAttribute("data-nav")); });
+  });
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-go")); });
+  });
+  $("balBtn").addEventListener("click", function(){ show("wallet"); });
+
+  /* ---------- countries ---------- */
+  function renderCountries(){
+    var q = $("search").value.trim().toLowerCase();
+    var list = DATA[state.mode].filter(function(c){
+      return !q || c.name.toLowerCase().indexOf(q) > -1 || c.dial.indexOf(q.replace("+","")) > -1;
+    });
+    $("countryList").innerHTML = list.map(function(c, i){
+      return '<button class="crow" data-country="' + c.name + '">' +
+        '<span class="flag">' + c.flag + '</span>' +
+        '<span class="cinfo"><span class="cname">' + c.name +
+          ' <span class="ccode">+' + c.dial + '</span></span>' +
+          '<span class="cstock">' + stockOf(c).toLocaleString() + ' numbers</span></span>' +
+        trafficPill(bestTraffic(c)) +
+        '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg>' +
+      '</button>';
+    }).join("");
+    $("noCountry").hidden = list.length > 0;
+    $("countryCount").textContent = list.length + " countries";
+    var total = DATA[state.mode].reduce(function(s,c){ return s + stockOf(c); }, 0);
+    $("statStock").textContent = total.toLocaleString();
+    $("statCountries").textContent = DATA[state.mode].length;
+    document.querySelectorAll("[data-country]").forEach(function(b){
+      b.addEventListener("click", function(){ openCountry(b.getAttribute("data-country")); });
+    });
+  }
+  $("search").addEventListener("input", renderCountries);
+
+  function setMode(mode){
+    state.mode = mode;
+    $("segLive").classList.toggle("on", mode === "live");
+    $("segPremium").classList.toggle("on", mode === "premium");
+    $("segLive").setAttribute("aria-selected", mode === "live");
+    $("segPremium").setAttribute("aria-selected", mode === "premium");
+    $("modeNote").textContent = mode === "live"
+      ? "LIVE NUMBER — সব service-এর জন্য number নিন।"
+      : "PREMIUM — শুধু WhatsApp-এর জন্য সেরা range।";
+    haptic(); renderCountries();
+  }
+  $("segLive").addEventListener("click", function(){ setMode("live"); });
+  $("segPremium").addEventListener("click", function(){ setMode("premium"); });
+
+  /* ---------- ranges ---------- */
+  function openCountry(name){
+    state.country = DATA[state.mode].filter(function(c){ return c.name === name; })[0];
+    if (!state.country) return;
+    haptic();
+    $("rangeFlag").textContent = state.country.flag;
+    $("rangeTitle").textContent = state.country.name;
+    $("rangeSub").textContent = "+" + state.country.dial + " • " +
+      (state.mode === "live" ? "LIVE NUMBER" : "PREMIUM WhatsApp") + " • Choose a range";
+    $("rangeList").innerHTML = state.country.ranges.map(function(r){
+      var label = state.country.dial + r[0];
+      return '<div class="rcard"><div class="rinfo">' +
+        '<div class="rnum mono">+' + label + '••••••</div>' +
+        '<div class="rmeta">' + trafficPill(r[2]) + '<span>' + r[1] + ' in stock</span></div></div>' +
+        '<button class="get" data-range="' + r[0] + '">Get Number</button></div>';
+    }).join("");
+    document.querySelectorAll("[data-range]").forEach(function(b){
+      b.addEventListener("click", function(){ takeNumbers(b.getAttribute("data-range")); });
+    });
+    show("ranges");
+  }
+
+  /* ---------- numbers ---------- */
+  function makeNumber(){
+    var prefix = state.country.dial + state.range;
+    var rest = state.country.digits - prefix.length;
+    var tail = "";
+    for (var i = 0; i < rest; i++) tail += Math.floor(Math.random() * 10);
+    return "+" + prefix + tail;
+  }
+  function freshSet(){
+    var set = [];
+    while (set.length < 3) {
+      var n = makeNumber();
+      if (set.indexOf(n) === -1) set.push(n);
+    }
+    return set.map(function(n){ return { number:n, otp:null }; });
+  }
+  function takeNumbers(range){
+    state.range = range;
+    state.numbers = freshSet();
+    state.secondsLeft = 600;
+    state.numbers.forEach(function(item){
+      state.history.unshift({ number:item.number, country:state.country.name,
+        flag:state.country.flag, mode:state.mode, when:"Just now" });
+    });
+    haptic();
+    $("numFlag").textContent = state.country.flag;
+    $("numTitle").textContent = state.country.name + " Numbers";
+    $("numSub").textContent = (state.mode === "live" ? "LIVE NUMBER" : "PREMIUM WhatsApp") +
+      " • Waiting for OTP…";
+    $("lockRange").textContent = "+" + state.country.dial + range + "••••••";
+    renderNumbers(); renderHistory(); startTimer();
+    show("numbers");
+    toast("3 numbers ready — same range");
+  }
+  function fmtTime(s){
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  function renderNumbers(){
+    $("numberCards").innerHTML = state.numbers.map(function(item, i){
+      var status = item.otp
+        ? '<div class="otpbox"><div><small>OTP CODE</small><div class="otpcode mono">' + item.otp + '</div></div>' +
+          '<button class="iconbtn" data-copy-otp="' + i + '" aria-label="Copy OTP">' + copyIcon() + '</button></div>'
+        : '<div class="nstatus"><span class="wait-dot"></span>Waiting for OTP…' +
+          '<span class="timer mono" data-timer>' + fmtTime(state.secondsLeft) + '</span></div>';
+      return '<div class="ncard' + (item.otp ? " got" : "") + '">' +
+        '<div class="ntop"><span class="nidx">' + (i + 1) + '</span>' +
+        '<span class="number mono">' + item.number + '</span>' +
+        '<button class="iconbtn" data-copy-num="' + i + '" aria-label="Copy number">' + copyIcon() + '</button></div>' +
+        status +
+        '<div class="nactions"><button class="btn ghost" data-change="' + i + '">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>' +
+          'Change Number</button></div></div>';
+    }).join("");
+    document.querySelectorAll("[data-copy-num]").forEach(function(b){
+      b.addEventListener("click", function(){
+        copyText(state.numbers[+b.getAttribute("data-copy-num")].number, "Number copied");
+      });
+    });
+    document.querySelectorAll("[data-copy-otp]").forEach(function(b){
+      b.addEventListener("click", function(){
+        copyText(state.numbers[+b.getAttribute("data-copy-otp")].otp, "OTP copied");
+      });
+    });
+    document.querySelectorAll("[data-change]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var i = +b.getAttribute("data-change");
+        var n;
+        do { n = makeNumber(); }
+        while (state.numbers.some(function(x){ return x.number === n; }));
+        state.numbers[i] = { number:n, otp:null };
+        state.history.unshift({ number:n, country:state.country.name,
+          flag:state.country.flag, mode:state.mode, when:"Just now" });
+        haptic(); renderNumbers(); renderHistory();
+        toast("New number — same range +" + state.country.dial + state.range);
+      });
+    });
+    $("navBadge").hidden = state.numbers.length === 0;
+    $("navBadge").textContent = state.numbers.length;
+  }
+  function copyIcon(){
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  }
+  function startTimer(){
+    clearInterval(state.timer);
+    state.timer = setInterval(function(){
+      if (state.secondsLeft > 0) state.secondsLeft--;
+      document.querySelectorAll("[data-timer]").forEach(function(el){
+        el.textContent = fmtTime(state.secondsLeft);
+      });
+      if (state.secondsLeft === 0) {
+        clearInterval(state.timer);
+        toast("Time শেষ — Change Number দিয়ে নতুন নিন");
+      }
+    }, 1000);
+  }
+  $("changeAll").addEventListener("click", function(){
+    if (!state.country) return;
+    state.numbers = freshSet();
+    state.secondsLeft = 600;
+    state.numbers.forEach(function(item){
+      state.history.unshift({ number:item.number, country:state.country.name,
+        flag:state.country.flag, mode:state.mode, when:"Just now" });
+    });
+    haptic(); renderNumbers(); renderHistory(); startTimer();
+    toast("3 new numbers — same range");
+  });
+  $("cancelAll").addEventListener("click", function(){
+    state.numbers = []; clearInterval(state.timer);
+    $("navBadge").hidden = true; renderHistory();
+    toast("Numbers cancelled");
+    show("home");
+  });
+  $("simOtp").addEventListener("click", function(){
+    var waiting = state.numbers.filter(function(x){ return !x.otp; });
+    if (!waiting.length) { toast("সব number-এ OTP এসে গেছে"); return; }
+    toast("OTP আসছে…");
+    setTimeout(function(){
+      waiting[0].otp = String(Math.floor(100000 + Math.random() * 900000));
+      if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
+      renderNumbers();
+      toast("OTP received: " + waiting[0].otp);
+    }, 1400);
+  });
+
+  /* ---------- history / wallet ---------- */
+  function renderHistory(){
+    $("histCount").textContent = state.history.length ? state.history.length + " taken" : "";
+    $("noHistory").hidden = state.history.length > 0;
+    $("activeSummary").innerHTML = state.numbers.length
+      ? '<button class="btn primary" id="goActive" style="width:100%">Active 3 numbers দেখুন — OTP waiting</button>'
+      : "";
+    var go = $("goActive");
+    if (go) go.addEventListener("click", function(){ show("numbers"); });
+    $("historyList").innerHTML = state.history.slice(0, 20).map(function(h){
+      return '<div class="hist-row"><span class="flag" style="width:40px;height:40px;font-size:21px">' + h.flag + '</span>' +
+        '<span style="flex:1;min-width:0"><span class="number mono">' + h.number + '</span>' +
+        '<small>' + h.country + ' • ' + (h.mode === "live" ? "LIVE" : "PREMIUM") + ' • ' + h.when + '</small></span></div>';
+    }).join("");
+  }
+  document.querySelectorAll("[data-pay]").forEach(function(b){
+    b.addEventListener("click", function(){
+      toast(b.getAttribute("data-pay") + " — demo, আসল payment bot backend জোড়া হলে চালু হবে");
+    });
+  });
+  $("inviteBtn").addEventListener("click", function(){
+    copyText("https://t.me/sm_method_channel", "Invite link copied");
+  });
+
+  renderCountries();
+  renderHistory();
+})();
+</script>
+</body>
+</html>
