@@ -297,6 +297,13 @@
     border:1.5px solid var(--line2);border-radius:15px;padding:12px 14px;margin-top:9px}
   .hist-row .number{font-size:15.5px}
   .hist-row small{color:var(--muted);font-weight:700;display:block;margin-top:1px}
+  .hist-card{margin-bottom:12px}
+  .hist-meta{color:var(--muted);font-weight:700;font-size:12.5px;margin-top:3px}
+  .hist-otp{margin-top:11px;display:flex;align-items:center;gap:11px;border-radius:14px;padding:11px 13px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.45)}
+  .hist-otp small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;color:#5eeaa5}
+  .hist-otp .otpcode{font-size:24px;font-weight:900;letter-spacing:.14em}
+  .hist-otp .iconbtn{margin-left:auto;background:rgba(37,211,102,.18);border-color:rgba(37,211,102,.55);color:#5eeaa5}
+  .hist-wait{margin-top:11px;color:var(--muted);font-weight:700;font-size:13px}
 
 
   /* music player */
@@ -666,7 +673,7 @@
   });
 
   var state = {
-    mode:"live", country:null, range:null, service:null, numbers:[], history:[], secondsLeft:600, timer:null
+    mode:"live", country:null, range:null, service:null, numbers:[], history:[], histOtpSeen:{}, secondsLeft:600, timer:null
   };
 
   var $ = function(id){ return document.getElementById(id); };
@@ -759,6 +766,8 @@
       b.classList.toggle("on", b.getAttribute("data-nav") === navFor[view]);
     });
     window.scrollTo({top:0});
+    if (view === "history") { loadMyNumbers(); startHistPoll(); }
+    else stopHistPoll();
   }
   document.querySelectorAll("nav button").forEach(function(b){
     b.addEventListener("click", function(){ haptic(); show(b.getAttribute("data-nav")); });
@@ -861,10 +870,12 @@
   }
   function showNumbers(){
     state.secondsLeft = 600;
-    state.numbers.forEach(function(item){
+    if (!REAL) state.numbers.forEach(function(item){
       state.history.unshift({ number:item.number, country:state.country.name,
-        flag:state.country.flag, mode:state.mode, when:"Just now" });
+        flag:state.country.flag, range:state.range, otp:item.otp || null,
+        taken_at:Date.now()/1000 });
     });
+    if (REAL) loadMyNumbers();
     haptic();
     $("numFlag").textContent = state.country.flag;
     $("numTitle").textContent = state.country.flag + " " + state.country.name +
@@ -936,8 +947,7 @@
               return !state.numbers.some(function(x){ return x.number === n; }); });
             if (!fresh.length) { toast(d.message || "এই range-এ আর number নাই"); return; }
             state.numbers[i] = { number:fresh[0], otp:null };
-            state.history.unshift({ number:fresh[0], country:state.country.name,
-              flag:state.country.flag, mode:state.mode, when:"Just now" });
+            loadMyNumbers();
             haptic(); renderNumbers(); renderHistory();
             toast("New number — same range +" + state.range);
           }).catch(function(){ toast("Server error"); });
@@ -948,7 +958,8 @@
         while (state.numbers.some(function(x){ return x.number === n; }));
         state.numbers[i] = { number:n, otp:null };
         state.history.unshift({ number:n, country:state.country.name,
-          flag:state.country.flag, mode:state.mode, when:"Just now" });
+          flag:state.country.flag, range:state.range, otp:null,
+          taken_at:Date.now()/1000 });
         haptic(); renderNumbers(); renderHistory();
         toast("New number — same range +" + state.range);
       });
@@ -988,7 +999,8 @@
     state.secondsLeft = 600;
     state.numbers.forEach(function(item){
       state.history.unshift({ number:item.number, country:state.country.name,
-        flag:state.country.flag, mode:state.mode, when:"Just now" });
+        flag:state.country.flag, range:state.range, otp:item.otp || null,
+        taken_at:Date.now()/1000 });
     });
     haptic(); renderNumbers(); renderHistory(); startTimer();
     toast("3 new numbers — same range");
@@ -1012,20 +1024,76 @@
   });
 
   /* ---------- history / wallet ---------- */
+  function fmtClock(ts){
+    if (!ts) return "";
+    try { return new Date(ts * 1000).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }
+    catch(e){ return ""; }
+  }
   function renderHistory(){
     $("histCount").textContent = state.history.length ? state.history.length + " taken" : "";
     $("noHistory").hidden = state.history.length > 0;
     $("activeSummary").innerHTML = state.numbers.length
-      ? '<button class="btn primary" id="goActive" style="width:100%">Active 3 numbers দেখুন — OTP waiting</button>'
+      ? '<button class="btn primary" id="goActive" style="width:100%">Active numbers দেখুন — OTP waiting</button>'
       : "";
     var go = $("goActive");
     if (go) go.addEventListener("click", function(){ show("numbers"); });
-    $("historyList").innerHTML = state.history.slice(0, 20).map(function(h){
-      return '<div class="hist-row"><span class="flag" style="width:40px;height:40px;font-size:21px">' + h.flag + '</span>' +
-        '<span style="flex:1;min-width:0"><span class="number mono">' + h.number + '</span>' +
-        '<small>' + h.country + ' • ' + "LIVE" + ' • ' + h.when + '</small></span></div>';
+    $("historyList").innerHTML = state.history.map(function(h, i){
+      var otpPart = h.otp
+        ? '<div class="hist-otp"><div><small>OTP CODE</small>' +
+          '<div class="otpcode mono">' + esc(h.otp) + '</div></div>' +
+          '<button class="iconbtn" data-copy-hotp="' + i + '" aria-label="Copy OTP">' + copyIcon() + '</button></div>'
+        : '<div class="hist-wait bn">⏳ OTP আসেনি এখনো</div>';
+      var meta = esc(h.country || "") +
+        (h.range ? ' • Range +' + esc(h.range) : "") +
+        (h.taken_at ? ' • ' + fmtClock(h.taken_at) : "");
+      return '<div class="ncard hist-card' + (h.otp ? " got" : "") + '">' +
+        '<div class="ntop"><span class="flag" style="width:40px;height:40px;font-size:21px">' + esc(h.flag || "🌍") + '</span>' +
+        '<span style="flex:1;min-width:0"><span class="number mono">' + esc(h.number) + '</span>' +
+        '<div class="hist-meta">' + meta + '</div></span>' +
+        '<button class="iconbtn" data-copy-hnum="' + i + '" aria-label="Copy number">' + copyIcon() + '</button></div>' +
+        otpPart + '</div>';
     }).join("");
+    document.querySelectorAll("[data-copy-hnum]").forEach(function(b){
+      b.addEventListener("click", function(){
+        copyText(state.history[+b.getAttribute("data-copy-hnum")].number, "✅ Number copied");
+      });
+    });
+    document.querySelectorAll("[data-copy-hotp]").forEach(function(b){
+      b.addEventListener("click", function(){
+        copyText(state.history[+b.getAttribute("data-copy-hotp")].otp, "✅ OTP copied");
+      });
+    });
+    var badge = $("navBadge");
+    badge.hidden = state.history.length === 0;
+    badge.textContent = state.history.length;
   }
+  var histPoll = null;
+  function loadMyNumbers(){
+    if (!REAL) { renderHistory(); return; }
+    api("/api/my-numbers").then(function(d){
+      var rows = d.numbers || [];
+      rows.forEach(function(h){
+        if (h.otp && !state.histOtpSeen[h.number + ":" + h.otp]) {
+          var firstLoad = Object.keys(state.histOtpSeen).length === 0 &&
+            state.history.length === 0;
+          state.histOtpSeen[h.number + ":" + h.otp] = 1;
+          if (!firstLoad) {
+            otpSound();
+            toast("OTP received: " + h.otp);
+            if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
+          }
+        }
+      });
+      state.history = rows;
+      renderHistory();
+    }).catch(function(){});
+  }
+  function startHistPoll(){
+    stopHistPoll();
+    if (!REAL) return;
+    histPoll = setInterval(loadMyNumbers, 5000);
+  }
+  function stopHistPoll(){ if (histPoll) { clearInterval(histPoll); histPoll = null; } }
   document.querySelectorAll("[data-pay]").forEach(function(b){
     b.addEventListener("click", function(){
       toast(b.getAttribute("data-pay") + " — demo, আসল payment bot backend জোড়া হলে চালু হবে");
@@ -1045,7 +1113,7 @@
         api("/api/otp?type=" + state.mode + "&number=" +
             encodeURIComponent(item.number)).then(function(d){
           if (d.otp && !item.otp) {
-            item.otp = d.otp; otpSound(); renderNumbers();
+            item.otp = d.otp; otpSound(); renderNumbers(); loadMyNumbers();
             toast("OTP received: " + d.otp);
             if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
           }
@@ -1060,6 +1128,7 @@
     if (demoNote) demoNote.style.display = "none";
     var sim = $("simOtp"); if (sim) sim.style.display = "none";
     loadRealCountries();
+    loadMyNumbers();
   }
 
   /* ---------- MUSIC: YouTube audio player (official embed only) ---------- */
