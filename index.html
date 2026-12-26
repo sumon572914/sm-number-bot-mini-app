@@ -306,30 +306,42 @@
     background:linear-gradient(145deg,#e05260,#b01e3c);border:1.5px solid rgba(255,217,122,.55);
     box-shadow:0 9px 20px rgba(176,30,60,.42)}
   .mplay:active{transform:scale(.96)}
-  .mcard{margin-top:14px;border-radius:19px;padding:15px;
+  /* compact list-row audio player */
+  .mcard{margin-top:10px;border-radius:14px;padding:9px 10px;
+    display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:4px 10px;align-items:center;
     background:linear-gradient(160deg,var(--card2),var(--card));
     border:1.5px solid rgba(232,185,62,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
-  .mnow{display:flex;align-items:center;gap:12px}
-  .mdisc{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:25px;
-    background:radial-gradient(circle at 50% 50%,#ffd97a 0 18%,#1b2f4d 19% 62%,#0a1a30 63%);
-    border:2px solid rgba(232,185,62,.7)}
-  .mdisc.spin{animation:spin 3.2s linear infinite}
+  .mcard[hidden]{display:none!important}
   @keyframes spin{to{transform:rotate(360deg)}}
-  @media(prefers-reduced-motion:reduce){.mdisc.spin{animation:none}}
-  .mtitle{font-weight:800;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
-  .mstatus{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:2px}
-  .ytwrap{margin-top:13px;border-radius:14px;overflow:hidden;background:#000;
-    border:1.5px solid var(--line2);aspect-ratio:16/9}
-  .ytwrap iframe{width:100%;height:100%;border:0;display:block}
-  .mcontrols{display:flex;align-items:center;gap:11px;margin-top:13px}
-  .mbtn{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:21px;color:#fff;
+  .mtitle{font-weight:800;font-size:13.5px;line-height:1.25;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .mstatus{color:var(--muted);font-size:11px;font-weight:700;line-height:1.2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* audio-only: YouTube iframe stays in DOM playing, never visible */
+  .ytwrap{position:absolute!important;left:-9999px!important;top:auto!important;
+    width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;
+    pointer-events:none!important;border:0!important;margin:0!important}
+  .ytwrap iframe{width:1px!important;height:1px!important;border:0;display:block;opacity:0}
+  .mart{position:relative;width:52px;height:52px;border-radius:12px;overflow:hidden;flex:none;
+    background:radial-gradient(circle at 50% 38%,rgba(255,217,122,.28),transparent 55%),
+      linear-gradient(160deg,var(--card2),#0a1a30);
+    border:1.5px solid rgba(232,185,62,.55);display:grid;place-items:center}
+  .mart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .mart img[hidden]{display:none}
+  .mart-disc{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;
+    background:radial-gradient(circle at 50% 50%,#ffd97a 0 18%,#1b2f4d 19% 62%,#0a1a30 63%);
+    border:2px solid rgba(232,185,62,.8)}
+  .mart.playing .mart-disc{animation:spin 3.2s linear infinite}
+  @media(prefers-reduced-motion:reduce){.mart.playing .mart-disc{animation:none}}
+  .mmid{min-width:0}
+  .mbtn{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:18px;color:#fff;
     background:linear-gradient(145deg,#2ee06f,#128c4a);border:1.5px solid rgba(255,217,122,.55);
-    box-shadow:0 9px 20px rgba(18,140,74,.42)}
+    box-shadow:0 6px 14px rgba(18,140,74,.42)}
   .mbtn:active{transform:scale(.94)}
-  .mseek{flex:1;min-width:0}
-  .mseek input,.mvol input{width:100%;accent-color:var(--gold);height:28px}
-  .mtime{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;font-weight:700}
-  .mvol{display:flex;align-items:center;gap:8px;margin-top:4px;color:var(--muted);font-size:15px}
+  .mseek{min-width:0;margin-top:1px}
+  .mseek input,.mvol input{width:100%;accent-color:var(--gold);height:16px;margin:0;display:block}
+  .mtime{display:flex;justify-content:space-between;color:var(--muted);font-size:10.5px;font-weight:700;line-height:1.1}
+  .mvol{grid-column:2/4;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
   .mvol input{flex:1}
   .mrow{display:flex;align-items:center;gap:9px;width:100%;text-align:left;color:var(--ink);
     background:linear-gradient(160deg,var(--card2),var(--card));
@@ -439,22 +451,21 @@
       <button class="mplay" id="musicPlay">▶ Play</button>
     </div>
     <div class="mcard" id="musicCard" hidden>
-      <div class="mnow">
-        <div class="mdisc" id="musicDisc">🎵</div>
-        <div style="flex:1;min-width:0">
-          <div class="mtitle" id="musicTitle">—</div>
-          <div class="mstatus bn" id="musicStatus">Ready</div>
-        </div>
+      <div class="mart" id="musicArt">
+        <img id="musicArtImg" alt="" hidden>
+        <div class="mart-disc" id="musicArtDisc">🎵</div>
       </div>
-      <div class="ytwrap"><div id="ytPlayer"></div></div>
-      <div class="mcontrols">
-        <button class="mbtn" id="musicToggle" aria-label="Play or pause">▶</button>
+      <div class="mmid">
+        <div class="mtitle" id="musicTitle">—</div>
+        <div class="mstatus bn" id="musicStatus">Ready</div>
         <div class="mseek">
           <input id="musicSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
           <div class="mtime mono"><span id="musicCur">0:00</span><span id="musicDur">0:00</span></div>
         </div>
       </div>
+      <button class="mbtn" id="musicToggle" aria-label="Play or pause">▶</button>
       <div class="mvol"><span>🔊</span><input id="musicVol" type="range" min="0" max="100" value="80" aria-label="Volume"></div>
+      <div class="ytwrap" aria-hidden="true"><div id="ytPlayer"></div></div>
     </div>
     <div class="sec" id="musicSec" hidden><h2>Results</h2><span class="bn">tap করলেই চলবে</span></div>
     <div class="list" id="musicResults"></div>
@@ -1086,15 +1097,25 @@
       if (data && data.title) $("musicTitle").textContent = data.title;
     } catch(e){}
   }
-  function playVideo(id, title){
+  function setMusicArt(id, thumb){
+    var img = $("musicArtImg"), disc = $("musicArtDisc");
+    var src = thumb || ("https://i.ytimg.com/vi/" + id + "/hqdefault.jpg");
+    img.onerror = function(){ img.hidden = true; disc.style.display = "grid"; };
+    img.onload = function(){ img.hidden = false; disc.style.display = "none"; };
+    img.hidden = true; disc.style.display = "grid";
+    img.src = src;
+  }
+  function playVideo(id, title, thumb){
     unlockAudio();
     $("musicCard").hidden = false;
     $("musicTitle").textContent = title || "YouTube audio";
     $("musicStatus").textContent = "Loading…";
+    setMusicArt(id, thumb);
     loadYtApi(function(){
       if (!ytPlayer) {
         ytPending = id;
         ytPlayer = new YT.Player("ytPlayer", {
+          width: "1", height: "1",
           host: "https://www.youtube-nocookie.com",
           videoId: id,
           playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
@@ -1108,12 +1129,14 @@
             onStateChange: function(e){
               ytPlaying = e.data === YT.PlayerState.PLAYING;
               $("musicToggle").textContent = ytPlaying ? "⏸" : "▶";
-              $("musicDisc").classList.toggle("spin", ytPlaying);
+              $("musicArt").classList.toggle("playing", ytPlaying);
               $("musicStatus").textContent = ytPlaying ? "▶ চলছে" :
                 (e.data === YT.PlayerState.ENDED ? "শেষ" : "Paused");
               ytTick();
             },
             onError: function(){
+              ytPlaying = false;
+              $("musicArt").classList.remove("playing");
               $("musicStatus").textContent = "এই video-টা embed-এ চলবে না — অন্য link/search দিন।";
               toast("এই video চলবে না, অন্য একটা দিন");
             }
@@ -1154,7 +1177,7 @@
     document.querySelectorAll("[data-music]").forEach(function(b){
       b.addEventListener("click", function(){
         var v = list[+b.getAttribute("data-music")];
-        haptic(); playVideo(v.id, v.title);
+        haptic(); playVideo(v.id, v.title, v.thumb);
       });
     });
     var empty = $("musicEmpty");
