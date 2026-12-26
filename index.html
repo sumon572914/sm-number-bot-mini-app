@@ -105,38 +105,39 @@
     border:1.5px solid #ffdf8a;color:#6b4a00;font-weight:800}
 
   /* WELCOME banner */
-  .hero{margin-top:10px;border-radius:24px;padding:16px 16px 15px;position:relative;overflow:hidden;color:#0b2440;
+  .hero{margin-top:8px;border-radius:18px;padding:9px 12px 10px;position:relative;overflow:hidden;color:#0b2440;
     background:linear-gradient(160deg,#ffffff 0%,#eef7ff 55%,#dff2e4 100%);
     border:2px solid rgba(232,185,62,.65);
     box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 0 4px rgba(232,185,62,.10)}
   .hero::before{content:"";position:absolute;inset:auto -30px -64px auto;width:190px;height:190px;border-radius:50%;
     background:radial-gradient(circle,rgba(37,211,102,.28),transparent 68%)}
-  .hero::after{content:"❄  ❄     ❄";position:absolute;top:10px;right:16px;color:#9cc8ea;font-size:14px;letter-spacing:8px}
-  .hero-brand{display:flex;align-items:center;gap:9px;position:relative;z-index:1}
-  .hero-logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex:none;
+  .hero::after{content:"❄  ❄     ❄";position:absolute;top:4px;right:12px;color:#9cc8ea;font-size:10px;letter-spacing:6px}
+  .hero-top{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+  .hero-brand{display:flex;align-items:center;gap:7px;flex:none}
+  .hero-logo{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;flex:none;
     background:linear-gradient(145deg,#123a66,#0b2440);border:1.5px solid var(--gold)}
-  .hero-brand b{font-size:19px;letter-spacing:.01em;color:#0b2440}
+  .hero-brand b{font-size:14px;letter-spacing:.01em;color:#0b2440;white-space:nowrap}
   .hero-brand b em{font-style:normal;color:#159947}
-  .hero-brand small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.24em;color:#5b7a99}
-  .hero h1{margin:13px 0 0;position:relative;z-index:1;text-align:center;
-    font-size:34px;font-weight:800;letter-spacing:.02em;color:#fff;
-    background:linear-gradient(145deg,#0d2c50,#0a1f3a 70%);border-radius:16px;padding:9px 10px 11px;
+  .hero-brand small{display:block;font-size:7.5px;font-weight:800;letter-spacing:.2em;color:#5b7a99}
+  .hero h1{margin:0;flex:1;position:relative;z-index:1;text-align:center;
+    font-size:19px;font-weight:800;letter-spacing:.02em;color:#fff;
+    background:linear-gradient(145deg,#0d2c50,#0a1f3a 70%);border-radius:11px;padding:5px 8px 6px;
     border:1.5px solid rgba(232,185,62,.55);
     text-shadow:0 2px 0 rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
   .hero h1 span{color:#35d977}
-  .hero p{margin:10px 0 0;font-size:13.5px;font-weight:700;color:#33526f;text-align:center;position:relative;z-index:1}
-  .hero-feats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:9px;position:relative;z-index:1;
-    font-size:10.5px;font-weight:800;color:#3d5a76}
-  .hero-deco{position:absolute;right:8px;bottom:64px;font-size:40px;z-index:1;filter:drop-shadow(0 6px 8px rgba(11,36,64,.35))}
+  .hero p{margin:6px 0 0;font-size:11.5px;font-weight:700;color:#33526f;text-align:center;position:relative;z-index:1}
+  .hero-feats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:4px;position:relative;z-index:1;
+    font-size:9.5px;font-weight:800;color:#3d5a76}
+  .hero-deco{position:absolute;right:6px;bottom:52px;font-size:20px;z-index:1;filter:drop-shadow(0 4px 5px rgba(11,36,64,.35))}
   /* 3 stat cards */
-  .hstats{display:flex;gap:9px;margin-top:14px;position:relative;z-index:1}
-  .hstat{flex:1;text-align:center;color:#fff;border-radius:17px;padding:11px 6px 10px;
+  .hstats{display:flex;gap:7px;margin-top:8px;position:relative;z-index:1}
+  .hstat{flex:1;text-align:center;color:#fff;border-radius:13px;padding:6px 4px 5px;
     background:linear-gradient(165deg,rgba(18,48,86,.96),rgba(9,28,54,.96));
     border:1.5px solid rgba(232,185,62,.5);
     box-shadow:0 10px 24px rgba(6,24,48,.45),inset 0 1px 0 rgba(255,255,255,.18)}
-  .hstat i{display:block;font-style:normal;font-size:19px;margin-bottom:3px}
-  .hstat b{display:block;font-size:17px;color:#ffd97a}
-  .hstat span{font-size:10.5px;font-weight:700;color:#b9cfe6}
+  .hstat i{display:block;font-style:normal;font-size:13px;margin-bottom:0;line-height:1.25}
+  .hstat b{display:block;font-size:15px;color:#ffd97a;line-height:1.25}
+  .hstat span{font-size:9.5px;font-weight:700;color:#b9cfe6}
 
   /* main gold panel */
   .panel{margin-top:16px;border-radius:24px;padding:16px 14px 15px;position:relative;
@@ -415,18 +416,20 @@
   <!-- HOME -->
   <section class="view on" id="view-home">
     <div class="hero">
-      <div class="hero-brand">
-        <div class="hero-logo">🤖</div>
-        <div><b><em>SM</em> NUMBER BOT</b><small>WHATSAPP NUMBERS</small></div>
+      <div class="hero-top">
+        <div class="hero-brand">
+          <div class="hero-logo">🤖</div>
+          <div><b><em>SM</em> NUMBER BOT</b><small>WHATSAPP NUMBERS</small></div>
+        </div>
+        <h1>WELCOME<span>!</span></h1>
       </div>
-      <h1>WELCOME<span>!</span></h1>
       <p class="bn">Country বেছে number নিন — OTP এখানেই আসবে।</p>
       <div class="hero-feats"><span>⚡ Fast OTP</span><span>🛡️ Safe Range</span><span>💬 WhatsApp Only</span><span>🎧 24/7 Support</span></div>
       <div class="hero-deco">⛄</div>
       <div class="hstats">
-        <div class="hstat"><i>🌍</i><b id="statCountries">10</b><span>Countries</span></div>
-        <div class="hstat"><i>⚡</i><b id="statStock">—</b><span>Numbers ready</span></div>
-        <div class="hstat"><i>📩</i><b>3</b><span>Same-range set</span></div>
+        <div class="hstat"><i>📩</i><b id="statToday">—</b><span>Today's OTP</span></div>
+        <div class="hstat"><i>🕐</i><b id="statYesterday">—</b><span>Yesterday</span></div>
+        <div class="hstat"><i>🏆</i><b id="statAllTime">—</b><span>All Time</span></div>
       </div>
     </div>
 
@@ -631,6 +634,15 @@
       return r.json();
     });
   }
+  /* Per-user OTP stats cards: Today's OTP / Yesterday / All Time */
+  function loadStats(){
+    if (!REAL) return;
+    api("/api/stats").then(function(d){
+      $("statToday").textContent = (d.today || 0).toLocaleString();
+      $("statYesterday").textContent = (d.yesterday || 0).toLocaleString();
+      $("statAllTime").textContent = (d.all_time || 0).toLocaleString();
+    }).catch(function(){});
+  }
   function loadRealCountries(){
     ["live"].forEach(function(mode){
       api("/api/countries?type=" + mode).then(function(d){
@@ -806,9 +818,6 @@
     }).join("");
     $("noCountry").hidden = list.length > 0;
     $("countryCount").textContent = list.length + " countries";
-    var total = DATA[state.mode].reduce(function(s,c){ return s + stockOf(c); }, 0);
-    $("statStock").textContent = total.toLocaleString();
-    $("statCountries").textContent = DATA[state.mode].length;
     document.querySelectorAll("[data-country]").forEach(function(b){
       b.addEventListener("click", function(){ openCountry(b.getAttribute("data-country")); });
     });
@@ -1102,7 +1111,7 @@
             state.history.length === 0;
           state.histOtpSeen[h.number + ":" + h.otp] = 1;
           if (!firstLoad) {
-            otpSound();
+            otpSound(); loadStats();
             toast("OTP received: " + h.otp);
             if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
           }
@@ -1138,7 +1147,7 @@
             encodeURIComponent(item.number)).then(function(d){
           var code = extractOtp(d.otp);
           if (code && !item.otp) {
-            item.otp = code; otpSound(); renderNumbers(); loadMyNumbers();
+            item.otp = code; otpSound(); renderNumbers(); loadMyNumbers(); loadStats();
             toast("OTP received: " + code);
             if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
           }
@@ -1154,6 +1163,7 @@
     var sim = $("simOtp"); if (sim) sim.style.display = "none";
     loadRealCountries();
     loadMyNumbers();
+    loadStats();
   }
 
   /* ---------- MUSIC: YouTube audio player (official embed only) ---------- */
