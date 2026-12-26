@@ -7,6 +7,7 @@
 <link rel="icon" href="data:," />
 <title>SM Number Bot — Mini App</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://mahmudasumon6662-voltex.e8m.zero-bot.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -276,19 +277,7 @@
   .sim{width:100%;margin-top:9px;min-height:37px;border-radius:12px;font-weight:700;font-size:12.5px;
     color:var(--muted);border:1.5px dashed var(--line2);background:rgba(5,16,32,.5)}
 
-  /* wallet / support */
-  .wcard{border-radius:22px;padding:20px;color:#fff;margin-top:14px;position:relative;overflow:hidden;
-    background:linear-gradient(145deg,#123a66,#0a2342 65%,#0d3a2a);
-    border:2px solid rgba(232,185,62,.6);box-shadow:var(--shadow)}
-  .wcard::after{content:"❄";position:absolute;right:18px;top:12px;font-size:30px;color:rgba(255,255,255,.35)}
-  .wcard small{font-weight:700;opacity:.88;font-size:12.5px}
-  .wbal{font-size:34px;font-weight:800;margin-top:4px;color:#ffd97a}
-  .methods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
-  .method{background:linear-gradient(160deg,var(--card2),var(--card));
-    border:1.5px solid var(--line2);border-radius:16px;padding:15px 8px;color:var(--ink);
-    font-weight:800;font-size:14px;text-align:center;min-height:64px}
-  .method span{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:3px}
-  .scard{background:linear-gradient(160deg,var(--card2),var(--card));
+background:linear-gradient(160deg,var(--card2),var(--card));
     border:1.5px solid var(--line2);border-radius:18px;padding:16px;margin-top:11px}
   .scard h3{margin:0 0 5px;font-size:15.5px;font-weight:800}
   .scard p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55}
@@ -312,59 +301,6 @@
   .hist-wait{margin-top:7px;color:var(--muted);font-weight:700;font-size:12px;min-height:20px;display:flex;align-items:center}
 
 
-  /* music player */
-  .msearch{display:flex;gap:9px;margin-top:13px}
-  .msearch .search{flex:1;margin-top:0}
-  .mplay{flex:none;min-height:50px;padding:0 18px;border-radius:15px;font-weight:800;color:#fff;
-    background:linear-gradient(145deg,#e05260,#b01e3c);border:1.5px solid rgba(255,217,122,.55);
-    box-shadow:0 9px 20px rgba(176,30,60,.42)}
-  .mplay:active{transform:scale(.96)}
-  /* compact list-row audio player */
-  .mcard{margin-top:10px;border-radius:14px;padding:9px 10px;
-    display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:4px 10px;align-items:center;
-    background:linear-gradient(160deg,var(--card2),var(--card));
-    border:1.5px solid rgba(232,185,62,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
-  .mcard[hidden]{display:none!important}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .mtitle{font-weight:800;font-size:13.5px;line-height:1.25;white-space:nowrap;
-    overflow:hidden;text-overflow:ellipsis}
-  .mstatus{color:var(--muted);font-size:11px;font-weight:700;line-height:1.2;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  /* audio-only: YouTube iframe stays in DOM playing, never visible */
-  .ytwrap{position:absolute!important;left:-9999px!important;top:auto!important;
-    width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;
-    pointer-events:none!important;border:0!important;margin:0!important}
-  .ytwrap iframe{width:1px!important;height:1px!important;border:0;display:block;opacity:0}
-  .mart{position:relative;width:52px;height:52px;border-radius:12px;overflow:hidden;flex:none;
-    background:radial-gradient(circle at 50% 38%,rgba(255,217,122,.28),transparent 55%),
-      linear-gradient(160deg,var(--card2),#0a1a30);
-    border:1.5px solid rgba(232,185,62,.55);display:grid;place-items:center}
-  .mart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .mart img[hidden]{display:none}
-  .mart-disc{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;
-    background:radial-gradient(circle at 50% 50%,#ffd97a 0 18%,#1b2f4d 19% 62%,#0a1a30 63%);
-    border:2px solid rgba(232,185,62,.8)}
-  .mart.playing .mart-disc{animation:spin 3.2s linear infinite}
-  @media(prefers-reduced-motion:reduce){.mart.playing .mart-disc{animation:none}}
-  .mmid{min-width:0}
-  .mbtn{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:18px;color:#fff;
-    background:linear-gradient(145deg,#2ee06f,#128c4a);border:1.5px solid rgba(255,217,122,.55);
-    box-shadow:0 6px 14px rgba(18,140,74,.42)}
-  .mbtn:active{transform:scale(.94)}
-  .mseek{min-width:0;margin-top:1px}
-  .mseek input,.mvol input{width:100%;accent-color:var(--gold);height:16px;margin:0;display:block}
-  .mtime{display:flex;justify-content:space-between;color:var(--muted);font-size:10.5px;font-weight:700;line-height:1.1}
-  .mvol{grid-column:2/4;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
-  .mvol input{flex:1}
-  .mrow{display:flex;align-items:center;gap:9px;width:100%;text-align:left;color:var(--ink);
-    background:linear-gradient(160deg,var(--card2),var(--card));
-    border:1.5px solid var(--line2);border-radius:13px;padding:7px 9px;min-height:48px}
-  .mrow:active{transform:scale(.985);border-color:rgba(232,185,62,.7)}
-  .mthumb{width:44px;height:33px;border-radius:10px;object-fit:cover;flex:none;background:#0a1a30;
-    border:1px solid var(--line2)}
-  .minfo{flex:1;min-width:0}
-  .minfo b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.3;overflow-wrap:anywhere}
-  .minfo small{color:var(--muted);font-weight:700;font-size:11.5px}
 
   /* bottom nav */
   nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:40;
@@ -378,6 +314,27 @@
   nav .badge{position:absolute;top:5px;right:calc(50% - 24px);background:var(--red);color:#fff;
     font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
 
+  /* snow piled on top of cards (Aether Proxy style, MD 2026-12-27) */
+  .panel,.hero,.scard,.rcard,.ncard,.crow,.lockbar{position:relative}
+  .panel::after,.scard::after,.rcard::after,.ncard::after,.crow::after,.lockbar::after{
+    content:"";position:absolute;left:6px;right:6px;top:-5px;height:11px;pointer-events:none;
+    background:
+      radial-gradient(ellipse 46px 11px at 12% 100%,#fff 62%,transparent 63%),
+      radial-gradient(ellipse 64px 13px at 38% 100%,#f4faff 62%,transparent 63%),
+      radial-gradient(ellipse 52px 11px at 66% 100%,#fff 62%,transparent 63%),
+      radial-gradient(ellipse 40px 10px at 90% 100%,#eef7ff 62%,transparent 63%);
+    filter:drop-shadow(0 2px 2px rgba(160,200,240,.45))}
+  .hero{box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 0 4px rgba(232,185,62,.10),inset 0 7px 0 #fff}
+  .soundbtn{margin-left:auto;flex:none;display:flex;align-items:center;gap:7px;min-height:44px;
+    padding:8px 13px;border-radius:99px;font-weight:800;font-size:13px;color:#ffd97a;
+    background:linear-gradient(145deg,rgba(38,32,20,.9),rgba(14,32,56,.9));
+    border:1.5px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+  .soundbtn.off{color:#8fa9c4}
+  .customrange{display:flex;gap:8px;margin-top:11px}
+  .customrange .search{flex:1;margin-top:0}
+  .lockedit{margin-left:auto;flex:none;font-weight:800;font-size:11.5px;color:#ffd97a;
+    border:1px solid rgba(232,185,62,.55);border-radius:9px;padding:6px 10px;min-height:32px}
+  .ownerlink{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
   [hidden]{display:none!important}
   .demonote{display:flex;gap:9px;align-items:flex-start;margin-top:12px;border-radius:15px;
     padding:12px 14px;background:rgba(92,66,10,.55);border:1.5px solid rgba(232,185,62,.55);color:#ffe3a3;
@@ -406,10 +363,10 @@
         <div class="avatar">🐻‍❄️</div>
         <div>
           <div class="hname">SM Number Bot <span class="demo">DEMO</span></div>
-          <div class="hsub">WHATSAPP OTP</div>
+          <div class="hsub" id="hsub">LIVE NUMBER • WHATSAPP</div>
         </div>
       </div>
-      <button class="bal" id="balBtn" aria-label="Balance"><span class="coin">৳</span><span id="balAmt">৳0</span></button>
+      <button class="soundbtn" id="soundBtn" aria-label="OTP sound on/off"><span id="soundIcon">🔊</span> <span id="soundLbl">Sound ON</span></button>
     </div>
   </header>
 
@@ -419,12 +376,12 @@
       <div class="hero-top">
         <div class="hero-brand">
           <div class="hero-logo">🤖</div>
-          <div><b><em>SM</em> NUMBER BOT</b><small>WHATSAPP NUMBERS</small></div>
+          <div><b><em>SM</em> NUMBER BOT</b><small>LIVE NUMBERS</small></div>
         </div>
         <h1>WELCOME<span>!</span></h1>
       </div>
       <p class="bn">Country বেছে number নিন — OTP এখানেই আসবে।</p>
-      <div class="hero-feats"><span>⚡ Fast OTP</span><span>🛡️ Safe Range</span><span>💬 WhatsApp Only</span><span>🎧 24/7 Support</span></div>
+      <div class="hero-feats"><span>⚡ Fast OTP</span><span>🛡️ Safe Range</span><span>💬 WhatsApp</span><span>✈️ Telegram</span><span>📘 Facebook</span><span>🎧 24/7 Support</span></div>
       <div class="hero-deco">⛄</div>
       <div class="hstats">
         <div class="hstat"><i>📩</i><b id="statToday">—</b><span>Today's OTP</span></div>
@@ -440,12 +397,13 @@
 
     <div class="panel">
       <div class="panel-head"><h2>❄️ Number Connection</h2><span class="online"><i></i>ONLINE</span></div>
-    <div class="seg" role="tablist" aria-label="Live number or music">
-      <button id="segLive" class="on" role="tab" aria-selected="true"><span class="live-dot"></span>LIVE NUMBER</button>
-      <button id="segMusic" role="tab" aria-selected="false">🎵 MUSIC</button>
+    <div class="seg" role="tablist" aria-label="Live number service">
+      <button id="segWhatsApp" class="on" role="tab" aria-selected="true"><span class="live-dot"></span>💬 WhatsApp</button>
+      <button id="segTelegram" role="tab" aria-selected="false">✈️ Telegram</button>
+      <button id="segFacebook" role="tab" aria-selected="false">📘 Facebook</button>
     </div>
     <div id="livePane">
-    <p class="mode-note bn" id="modeNote">LIVE NUMBER — 💬 এখানে শুধু WhatsApp number দেখানো হয়।</p>
+    <p class="mode-note bn" id="modeNote">LIVE NUMBER — 💬 WhatsApp number দেখানো হচ্ছে।</p>
 
     <label class="search">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -455,36 +413,6 @@
     <div class="sec"><h2>Choose Country</h2><span id="countryCount"></span></div>
     <div class="list" id="countryList"></div>
     <div class="empty" id="noCountry" hidden>No country found.</div>
-    </div>
-    <div id="musicPane" hidden>
-    <p class="mode-note bn">🎵 গানের নাম লিখে Play চাপুন, অথবা YouTube link বসান — এখানেই audio চলবে।</p>
-    <div class="msearch">
-      <label class="search">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="musicQuery" type="search" placeholder="গানের নাম / YouTube link…" autocomplete="off">
-      </label>
-      <button class="mplay" id="musicPlay">▶ Play</button>
-    </div>
-    <div class="mcard" id="musicCard" hidden>
-      <div class="mart" id="musicArt">
-        <img id="musicArtImg" alt="" hidden>
-        <div class="mart-disc" id="musicArtDisc">🎵</div>
-      </div>
-      <div class="mmid">
-        <div class="mtitle" id="musicTitle">—</div>
-        <div class="mstatus bn" id="musicStatus">Ready</div>
-        <div class="mseek">
-          <input id="musicSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-          <div class="mtime mono"><span id="musicCur">0:00</span><span id="musicDur">0:00</span></div>
-        </div>
-      </div>
-      <button class="mbtn" id="musicToggle" aria-label="Play or pause">▶</button>
-      <div class="mvol"><span>🔊</span><input id="musicVol" type="range" min="0" max="100" value="80" aria-label="Volume"></div>
-      <div class="ytwrap" aria-hidden="true"><div id="ytPlayer"></div></div>
-    </div>
-    <div class="sec" id="musicSec" hidden><h2>Results</h2><span class="bn">tap করলেই চলবে</span></div>
-    <div class="list" id="musicResults"></div>
-    <div class="empty bn" id="musicEmpty" hidden></div>
     </div>
     </div>
   </section>
@@ -502,8 +430,13 @@
         <p id="rangeSub">Choose a range</p>
       </div>
     </div>
-    <p class="mode-note bn" style="margin:8px 2px 14px">একটা range বাছলে ওই range-এরই ৩টা number আসবে। Change করলেও একই range থাকবে।</p>
-    <div class="list" id="rangeList"></div>
+    <p class="mode-note bn" style="margin:8px 2px 4px">একটা range বাছলে ওই range-এরই ৩টা number আসবে। Change করলেও একই range থাকবে।</p>
+    <div class="customrange">
+      <label class="search"><span style="color:var(--gold);font-weight:800">🔒</span>
+        <input id="customRange" type="tel" inputmode="numeric" placeholder="নিজের range লিখুন — যেমন 88017" autocomplete="off"></label>
+      <button class="get" id="customRangeBtn">Get 3</button>
+    </div>
+    <div class="list" id="rangeList" style="margin-top:11px"></div>
   </section>
 
   <!-- ACTIVE NUMBERS -->
@@ -523,8 +456,13 @@
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <div>
         <b>Range locked: <span class="mono" id="lockRange">—</span></b>
-        <p class="bn">৩টা number-ই এই range-এর। যতবার Change Number দিবেন, প্রতিবার এই range-এরই নতুন number আসবে।</p>
       </div>
+      <button class="lockedit" id="lockEditBtn">✏️ Edit range</button>
+    </div>
+    <div class="customrange" id="lockEditRow" hidden>
+      <label class="search"><span style="color:var(--gold);font-weight:800">🔒</span>
+        <input id="lockRangeInput" type="tel" inputmode="numeric" placeholder="নতুন range — যেমন 88017" autocomplete="off"></label>
+      <button class="get" id="lockRangeApply">Lock</button>
     </div>
     <div id="numberCards"></div>
     <div class="nactions">
@@ -546,25 +484,6 @@
     <div class="empty bn" id="noHistory">এখনো কোনো number নেওয়া হয়নি।<br>Home থেকে country বেছে number নিন।</div>
   </section>
 
-  <!-- WALLET -->
-  <section class="view" id="view-wallet">
-    <div class="wcard">
-      <small>MY BALANCE</small>
-      <div class="wbal" id="walletBal">৳0</div>
-      <small class="bn">Balance দিয়ে number নেওয়া যাবে।</small>
-    </div>
-    <div class="sec"><h2>Add Balance</h2></div>
-    <div class="methods">
-      <button class="method" data-pay="bKash">bKash<span>Send Money</span></button>
-      <button class="method" data-pay="Nagad">Nagad<span>Send Money</span></button>
-      <button class="method" data-pay="Binance">Binance<span>USDT</span></button>
-    </div>
-    <div class="scard">
-      <h3>Invite Friend</h3>
-      <p class="bn">বন্ধুকে invite করলে প্রতি invite-এ bonus balance পাবেন।</p>
-      <button class="btn primary" id="inviteBtn" style="width:100%;margin-top:13px">Copy Invite Link</button>
-    </div>
-  </section>
 
   <!-- SUPPORT -->
   <section class="view" id="view-support">
@@ -578,15 +497,13 @@
       <h3 class="bn">OTP আসছে না?</h3>
       <p class="bn">Traffic HIGH range বাছুন, ২–৩ মিনিট অপেক্ষা করুন। তবু না এলে Change Number দিয়ে একই range-এর নতুন number নিন।</p>
     </div>
-    <details class="scard">
-      <summary class="bn">Owner: Bot-এ Mini App সেট করা</summary>
-      <ol class="bn">
-        <li>এই page-টা একটা HTTPS link-এ রাখুন (hosting)।</li>
-        <li>BotFather → আপনার bot → Bot Settings → Menu Button → ওই HTTPS link বসান।</li>
-        <li>অথবা <span class="mono">app.py</span>-তে WebApp বাটন যোগ করুন — চাপলেই Telegram-এর ভিতরে এই Mini App খুলবে।</li>
-        <li>আসল number/OTP চালু করতে page-টাকে bot-এর backend-এর সাথে জোড়া দিতে হবে; এখন এটা demo design।</li>
-      </ol>
-    </details>
+    <div class="scard">
+      <a class="ownerlink" href="https://t.me/Sumon572" target="_blank" rel="noopener">
+        <span class="avatar" style="width:44px;height:44px">👑</span>
+        <span><b>Owner: MD Sumon</b><br><span style="color:#ffd97a;font-weight:800">@Sumon572</span>
+        <span class="bn" style="color:var(--muted);font-weight:600"> — নামে tap করলেই Owner-এর ID খুলবে</span></span>
+      </a>
+    </div>
   </section>
 </div>
 
@@ -600,10 +517,7 @@
     Numbers
     <span class="badge" id="navBadge" hidden>3</span>
   </button>
-  <button data-nav="wallet">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="15" r="1" fill="currentColor"/></svg>
-    Wallet
-  </button>
+
   <button data-nav="support">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 0-9 9"/><path d="M21 3v6h-6"/><path d="M12 8v4l3 2"/></svg>
     Support
@@ -643,10 +557,14 @@
       $("statAllTime").textContent = (d.all_time || 0).toLocaleString();
     }).catch(function(){});
   }
-  function loadRealCountries(){
-    ["live"].forEach(function(mode){
-      api("/api/countries?type=" + mode).then(function(d){
-        DATA[mode] = (d.countries || []).map(function(c){
+  var countryCache = {};
+  try { countryCache = JSON.parse(sessionStorage.getItem("maCountries") || "{}"); } catch(e){}
+  function loadRealCountries(service){
+    service = service || state.service;
+    if (countryCache[service]) { DATA.live = countryCache[service]; renderCountries(); }
+    else if (state.service === service) { DATA.live = []; renderCountries(); }
+    api("/api/countries?type=live&service=" + encodeURIComponent(service)).then(function(d){
+        var mapped = (d.countries || []).map(function(c){
           return { name:c.name, flag:c.flag, dial:c.dial, digits:15,
             services:c.services || [],
             ranges:(c.ranges || []).map(function(r){
@@ -655,9 +573,11 @@
                 services:r.services || [], country:r.country || c.name,
                 flag:r.flag || c.flag, dial:r.dial || c.dial }; }) };
         });
-        if (state.mode === mode) renderCountries();
-      }).catch(function(){ toast("Server-এ যোগাযোগ হচ্ছে না"); });
-    });
+        countryCache[service] = mapped;
+        if (state.service === service) DATA.live = mapped;
+        try { sessionStorage.setItem("maCountries", JSON.stringify(countryCache)); } catch(e){}
+        if (state.service === service) renderCountries();
+      }).catch(function(){ if (!countryCache[service]) toast("Server-এ যোগাযোগ হচ্ছে না"); });
   }
 
   /* Demo catalogue — replaced by live bot data once the backend is connected */
@@ -690,7 +610,7 @@
   });
 
   var state = {
-    mode:"live", country:null, range:null, service:null, numbers:[], history:[], histOtpSeen:{}, secondsLeft:600, timer:null
+    mode:"live", country:null, range:null, service:"WhatsApp", numbers:[], history:[], histOtpSeen:{}, timer:null, busy:false, numCountry:null, numFlag:null
   };
 
   var $ = function(id){ return document.getElementById(id); };
@@ -754,7 +674,22 @@
     } catch(e){}
   }
   document.addEventListener("pointerdown", unlockAudio, { passive:true });
+  var soundOn = true;
+  try { soundOn = localStorage.getItem("maOtpSound") !== "off"; } catch(e){}
+  function paintSound(){
+    $("soundBtn").classList.toggle("off", !soundOn);
+    $("soundIcon").textContent = soundOn ? "🔊" : "🔇";
+    $("soundLbl").textContent = soundOn ? "Sound ON" : "Sound OFF";
+  }
+  $("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    try { localStorage.setItem("maOtpSound", soundOn ? "on" : "off"); } catch(e){}
+    paintSound(); haptic();
+    toast(soundOn ? "🔊 OTP sound ON" : "🔇 OTP sound OFF");
+    if (soundOn) otpSound();
+  });
   function otpSound(){
+    if (!soundOn) return;
     unlockAudio();
     if (navigator.vibrate) { try { navigator.vibrate([180, 90, 180]); } catch(e){} }
     if (!audioCtx) return;
@@ -775,10 +710,10 @@
 
   /* ---------- views ---------- */
   function show(view){
-    ["home","ranges","numbers","history","wallet","support"].forEach(function(v){
+    ["home","ranges","numbers","history","support"].forEach(function(v){
       $("view-" + v).classList.toggle("on", v === view);
     });
-    var navFor = {home:"home", ranges:"home", numbers:"history", history:"history", wallet:"wallet", support:"support"};
+    var navFor = {home:"home", ranges:"home", numbers:"history", history:"history", support:"support"};
     document.querySelectorAll("nav button").forEach(function(b){
       b.classList.toggle("on", b.getAttribute("data-nav") === navFor[view]);
     });
@@ -792,7 +727,6 @@
   document.querySelectorAll("[data-go]").forEach(function(b){
     b.addEventListener("click", function(){ show(b.getAttribute("data-go")); });
   });
-  $("balBtn").addEventListener("click", function(){ show("wallet"); });
 
   /* ---------- countries ---------- */
   function renderCountries(){
@@ -824,18 +758,20 @@
   }
   $("search").addEventListener("input", renderCountries);
 
-  function setTab(tab){
-    $("segLive").classList.toggle("on", tab === "live");
-    $("segMusic").classList.toggle("on", tab === "music");
-    $("segLive").setAttribute("aria-selected", tab === "live");
-    $("segMusic").setAttribute("aria-selected", tab === "music");
-    $("livePane").hidden = tab !== "live";
-    $("musicPane").hidden = tab !== "music";
-    haptic();
-    if (tab === "live") renderCountries();
+  var SVC_META = { WhatsApp:{icon:"💬"}, Telegram:{icon:"✈️"}, Facebook:{icon:"📘"} };
+  function setService(svc){
+    state.service = svc; haptic();
+    ["WhatsApp","Telegram","Facebook"].forEach(function(n){
+      $("seg" + n).classList.toggle("on", n === svc);
+      $("seg" + n).setAttribute("aria-selected", n === svc);
+    });
+    $("modeNote").textContent = "LIVE NUMBER — " + SVC_META[svc].icon + " " + svc + " number দেখানো হচ্ছে।";
+    $("hsub").textContent = "LIVE NUMBER • " + svc.toUpperCase();
+    if (REAL) loadRealCountries(svc); else renderCountries();
   }
-  $("segLive").addEventListener("click", function(){ setTab("live"); });
-  $("segMusic").addEventListener("click", function(){ setTab("music"); });
+  ["WhatsApp","Telegram","Facebook"].forEach(function(n){
+    $("seg" + n).addEventListener("click", function(){ setService(n); });
+  });
 
   /* ---------- ranges ---------- */
   function openCountry(name){
@@ -845,7 +781,7 @@
     $("rangeFlag").textContent = state.country.flag;
     $("rangeTitle").textContent = state.country.name;
     $("rangeSub").textContent = "+" + state.country.dial + " • " +
-      "LIVE NUMBER" + " • Choose a range";
+      "LIVE NUMBER • " + state.service + " • Choose a range";
     $("rangeList").innerHTML = state.country.ranges.map(function(r){
       return '<div class="rcard" data-range="' + r.range + '" data-service="' +
         esc(r.service || "") + '" role="button" style="cursor:pointer"><div class="rinfo">' +
@@ -866,6 +802,26 @@
     show("ranges");
   }
 
+  function cleanRange(v){ return String(v || "").replace(/\D/g, ""); }
+  $("customRangeBtn").addEventListener("click", function(){
+    var r = cleanRange($("customRange").value);
+    if (r.length < 3) { toast("Range লিখুন — যেমন 88017"); return; }
+    takeNumbers(r, state.service);
+  });
+  $("customRange").addEventListener("keydown", function(e){
+    if (e.key === "Enter") $("customRangeBtn").click();
+  });
+  $("lockEditBtn").addEventListener("click", function(){
+    var row = $("lockEditRow"); row.hidden = !row.hidden;
+    if (!row.hidden) { $("lockRangeInput").value = state.range || ""; $("lockRangeInput").focus(); }
+  });
+  $("lockRangeApply").addEventListener("click", function(){
+    var r = cleanRange($("lockRangeInput").value);
+    if (r.length < 3) { toast("Range লিখুন — যেমন 88017"); return; }
+    $("lockEditRow").hidden = true;
+    takeNumbers(r, state.service);
+  });
+
   /* ---------- numbers ---------- */
   function makeNumber(){
     var prefix = state.country.dial + state.range;
@@ -880,10 +836,10 @@
       var n = makeNumber();
       if (set.indexOf(n) === -1) set.push(n);
     }
-    return set.map(function(n){ return { number:n, otp:null }; });
+    return set.map(function(n){ return { number:n, otp:null, secondsLeft:600 }; });
   }
   function showNumbers(){
-    state.secondsLeft = 600;
+    state.numbers.forEach(function(it){ it.secondsLeft = 600; });
     if (!REAL) state.numbers.forEach(function(item){
       state.history.unshift({ number:item.number, country:state.country.name,
         flag:state.country.flag, range:state.range, otp:item.otp || null,
@@ -891,8 +847,8 @@
     });
     if (REAL) loadMyNumbers();
     haptic();
-    $("numFlag").textContent = state.country.flag;
-    $("numTitle").textContent = state.country.flag + " " + state.country.name +
+    $("numFlag").textContent = state.numFlag || state.country.flag;
+    $("numTitle").textContent = (state.numFlag || state.country.flag) + " " + (state.numCountry || state.country.name) +
       (state.service ? " • " + state.service : "") + " Numbers";
     $("numSub").textContent = "LIVE NUMBER" +
       " • Waiting for OTP…";
@@ -901,19 +857,24 @@
     show("numbers");
   }
   function takeNumbers(range, service){
+    if (state.busy) return;
     unlockAudio();
     state.range = range;
-    state.service = "WhatsApp"; /* WhatsApp only */
+    state.service = service || state.service;
     if (REAL) {
+      state.busy = true;
       toast("Number নেওয়া হচ্ছে…");
       api("/api/allocate", { method:"POST", body: JSON.stringify(
-        { type:state.mode, country:state.country.dial, range:range, service:state.service }) })
+        { type:state.mode, country:state.country ? state.country.dial : "", range:range, service:state.service, count:3,
+          exclude:state.numbers.map(function(x){ return x.number; }) }) })
       .then(function(d){
+        state.busy = false;
         if (!d.numbers || !d.numbers.length) { toast(d.message || "এই range-এ number নাই"); return; }
-        state.numbers = d.numbers.map(function(n){ return { number:n, otp:null }; });
+        state.numCountry = d.country || null; state.numFlag = d.flag || null;
+        state.numbers = d.numbers.map(function(n){ return { number:n, otp:null, secondsLeft:600 }; });
         showNumbers(); toast(state.numbers.length + " numbers ready — same range");
         if (d.message) toast(d.message);
-      }).catch(function(){ toast("Server error — আবার চেষ্টা করুন"); });
+      }).catch(function(){ state.busy = false; toast("Server error — আবার চেষ্টা করুন"); });
       return;
     }
     state.numbers = freshSet();
@@ -947,7 +908,7 @@
         ? '<div class="otpbox"><div><small>OTP</small><div class="otpcode mono">' + esc(code) + '</div></div>' +
           '<button class="iconbtn" data-copy-otp="' + i + '" aria-label="Copy OTP">' + copyIcon() + '</button></div>'
         : '<div class="nstatus"><span class="wait-dot"></span>Waiting for OTP…' +
-          '<span class="timer mono" data-timer>' + fmtTime(state.secondsLeft) + '</span></div>';
+          '<span class="timer mono" data-timer="' + i + '">' + fmtTime(item.secondsLeft == null ? 600 : item.secondsLeft) + '</span></div>';
       return '<div class="ncard' + (code ? " got" : "") + '">' +
         '<div class="ntop"><span class="nidx">' + (i + 1) + '</span>' +
         '<span class="number mono">' + esc(item.number) + '</span>' +
@@ -971,27 +932,30 @@
       b.addEventListener("click", function(){
         var i = +b.getAttribute("data-change");
         if (REAL) {
+          if (state.busy) return; state.busy = true;
           api("/api/change", { method:"POST", body: JSON.stringify(
-            { type:state.mode, range:state.range, service:state.service }) })
+            { type:state.mode, range:state.range, service:state.service, count:1,
+              exclude:state.numbers.map(function(x){ return x.number; }) }) })
           .then(function(d){
+            state.busy = false;
             var fresh = (d.numbers || []).filter(function(n){
               return !state.numbers.some(function(x){ return x.number === n; }); });
             if (!fresh.length) { toast(d.message || "এই range-এ আর number নাই"); return; }
-            state.numbers[i] = { number:fresh[0], otp:null };
+            state.numbers[i] = { number:fresh[0], otp:null, secondsLeft:600 }; /* timer restart 10:00 */
             loadMyNumbers();
-            haptic(); renderNumbers(); renderHistory();
+            haptic(); renderNumbers(); renderHistory(); startTimer(); startOtpPoll();
             toast("New number — same range +" + state.range);
-          }).catch(function(){ toast("Server error"); });
+          }).catch(function(){ state.busy = false; toast("Server error"); });
           return;
         }
         var n;
         do { n = makeNumber(); }
         while (state.numbers.some(function(x){ return x.number === n; }));
-        state.numbers[i] = { number:n, otp:null };
+        state.numbers[i] = { number:n, otp:null, secondsLeft:600 };
         state.history.unshift({ number:n, country:state.country.name,
           flag:state.country.flag, range:state.range, otp:null,
           taken_at:Date.now()/1000 });
-        haptic(); renderNumbers(); renderHistory();
+        haptic(); renderNumbers(); renderHistory(); startTimer();
         toast("New number — same range +" + state.range);
       });
     });
@@ -1004,11 +968,14 @@
   function startTimer(){
     clearInterval(state.timer);
     state.timer = setInterval(function(){
-      if (state.secondsLeft > 0) state.secondsLeft--;
-      document.querySelectorAll("[data-timer]").forEach(function(el){
-        el.textContent = fmtTime(state.secondsLeft);
+      var anyLeft = false;
+      state.numbers.forEach(function(it, i){
+        if (it.secondsLeft == null) it.secondsLeft = 600;
+        if (it.secondsLeft > 0) { it.secondsLeft--; anyLeft = true; }
+        var el = document.querySelector('[data-timer="' + i + '"]');
+        if (el) el.textContent = fmtTime(it.secondsLeft);
       });
-      if (state.secondsLeft === 0) {
+      if (!anyLeft && state.numbers.length) {
         clearInterval(state.timer);
         toast("Time শেষ — Change Number দিয়ে নতুন নিন");
       }
@@ -1017,17 +984,20 @@
   $("changeAll").addEventListener("click", function(){
     if (!state.country) return;
     if (REAL) {
+      if (state.busy) return; state.busy = true;
       api("/api/change", { method:"POST", body: JSON.stringify(
-        { type:state.mode, range:state.range, service:state.service }) })
+        { type:state.mode, range:state.range, service:state.service, count:3,
+          exclude:state.numbers.map(function(x){ return x.number; }) }) })
       .then(function(d){
+        state.busy = false;
         if (!d.numbers || !d.numbers.length) { toast(d.message || "এই range-এ number নাই"); return; }
-        state.numbers = d.numbers.map(function(n){ return { number:n, otp:null }; });
+        state.numCountry = d.country || state.numCountry; state.numFlag = d.flag || state.numFlag;
+        state.numbers = d.numbers.map(function(n){ return { number:n, otp:null, secondsLeft:600 }; });
         showNumbers(); toast(state.numbers.length + " new numbers — same range");
-      }).catch(function(){ toast("Server error"); });
+      }).catch(function(){ state.busy = false; toast("Server error"); });
       return;
     }
     state.numbers = freshSet();
-    state.secondsLeft = 600;
     state.numbers.forEach(function(item){
       state.history.unshift({ number:item.number, country:state.country.name,
         flag:state.country.flag, range:state.range, otp:item.otp || null,
@@ -1037,7 +1007,7 @@
     toast("3 new numbers — same range");
   });
   $("cancelAll").addEventListener("click", function(){
-    state.numbers = []; clearInterval(state.timer);
+    state.numbers = []; clearInterval(state.timer); clearInterval(otpPoll);
     $("navBadge").hidden = true; renderHistory();
     toast("Numbers cancelled");
     show("home");
@@ -1054,7 +1024,7 @@
     }, 1400);
   });
 
-  /* ---------- history / wallet ---------- */
+  /* ---------- history ---------- */
   function fmtClock(ts){
     if (!ts) return "";
     try { return new Date(ts * 1000).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }
@@ -1127,14 +1097,6 @@
     histPoll = setInterval(loadMyNumbers, 5000);
   }
   function stopHistPoll(){ if (histPoll) { clearInterval(histPoll); histPoll = null; } }
-  document.querySelectorAll("[data-pay]").forEach(function(b){
-    b.addEventListener("click", function(){
-      toast(b.getAttribute("data-pay") + " — demo, আসল payment bot backend জোড়া হলে চালু হবে");
-    });
-  });
-  $("inviteBtn").addEventListener("click", function(){
-    copyText("https://t.me/sm_method_channel", "Invite link copied");
-  });
 
   var otpPoll = null;
   function startOtpPoll(){
@@ -1166,157 +1128,8 @@
     loadStats();
   }
 
-  /* ---------- MUSIC: YouTube audio player (official embed only) ---------- */
-  var ytPlayer = null, ytReady = false, ytPending = null, ytTimer = null, ytPlaying = false;
-  function ytIdFrom(text){
-    text = String(text || "").trim();
-    if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
-    var m = text.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/|youtube-nocookie\.com\/embed\/)([A-Za-z0-9_-]{11})/);
-    return m ? m[1] : null;
-  }
-  function loadYtApi(cb){
-    if (window.YT && window.YT.Player) { cb(); return; }
-    var prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = function(){ if (prev) prev(); cb(); };
-    if (!document.getElementById("ytApiScript")) {
-      var s = document.createElement("script");
-      s.id = "ytApiScript"; s.src = "https://www.youtube.com/iframe_api";
-      document.head.appendChild(s);
-    }
-  }
-  function fmtClock(s){
-    s = Math.max(0, Math.floor(s || 0));
-    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
-    return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (r < 10 ? "0" : "") + r;
-  }
-  function ytTick(){
-    if (!ytPlayer || !ytReady) return;
-    try {
-      var dur = ytPlayer.getDuration() || 0, cur = ytPlayer.getCurrentTime() || 0;
-      $("musicDur").textContent = fmtClock(dur);
-      $("musicCur").textContent = fmtClock(cur);
-      if (dur > 0 && document.activeElement !== $("musicSeek"))
-        $("musicSeek").value = String(cur / dur * 100);
-      var data = ytPlayer.getVideoData && ytPlayer.getVideoData();
-      if (data && data.title) $("musicTitle").textContent = data.title;
-    } catch(e){}
-  }
-  function setMusicArt(id, thumb){
-    var img = $("musicArtImg"), disc = $("musicArtDisc");
-    var src = thumb || ("https://i.ytimg.com/vi/" + id + "/hqdefault.jpg");
-    img.onerror = function(){ img.hidden = true; disc.style.display = "grid"; };
-    img.onload = function(){ img.hidden = false; disc.style.display = "none"; };
-    img.hidden = true; disc.style.display = "grid";
-    img.src = src;
-  }
-  function playVideo(id, title, thumb){
-    unlockAudio();
-    $("musicCard").hidden = false;
-    $("musicTitle").textContent = title || "YouTube audio";
-    $("musicStatus").textContent = "Loading…";
-    setMusicArt(id, thumb);
-    loadYtApi(function(){
-      if (!ytPlayer) {
-        ytPending = id;
-        ytPlayer = new YT.Player("ytPlayer", {
-          width: "1", height: "1",
-          host: "https://www.youtube-nocookie.com",
-          videoId: id,
-          playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
-          events: {
-            onReady: function(e){
-              ytReady = true;
-              e.target.setVolume(+$("musicVol").value);
-              e.target.playVideo();
-              clearInterval(ytTimer); ytTimer = setInterval(ytTick, 500);
-            },
-            onStateChange: function(e){
-              ytPlaying = e.data === YT.PlayerState.PLAYING;
-              $("musicToggle").textContent = ytPlaying ? "⏸" : "▶";
-              $("musicArt").classList.toggle("playing", ytPlaying);
-              $("musicStatus").textContent = ytPlaying ? "▶ চলছে" :
-                (e.data === YT.PlayerState.ENDED ? "শেষ" : "Paused");
-              ytTick();
-            },
-            onError: function(){
-              ytPlaying = false;
-              $("musicArt").classList.remove("playing");
-              $("musicStatus").textContent = "এই video-টা embed-এ চলবে না — অন্য link/search দিন।";
-              toast("এই video চলবে না, অন্য একটা দিন");
-            }
-          }
-        });
-      } else if (ytReady) {
-        ytPlayer.loadVideoById(id);
-      } else {
-        ytPending = id;
-      }
-    });
-  }
-  $("musicToggle").addEventListener("click", function(){
-    unlockAudio(); haptic();
-    if (!ytPlayer || !ytReady) return;
-    if (ytPlaying) ytPlayer.pauseVideo(); else ytPlayer.playVideo();
-  });
-  $("musicSeek").addEventListener("input", function(){
-    if (!ytPlayer || !ytReady) return;
-    var dur = ytPlayer.getDuration() || 0;
-    if (dur > 0) ytPlayer.seekTo(dur * (+this.value) / 100, true);
-  });
-  $("musicVol").addEventListener("input", function(){
-    if (ytPlayer && ytReady) ytPlayer.setVolume(+this.value);
-  });
-  /* Server-side search: bot API returns exactly 3 compact results.
-     Playback itself is always the official YouTube embed. */
-  function renderMusicResults(list, q){
-    list = (list || []).slice(0, 3);
-    $("musicSec").hidden = !list.length;
-    $("musicResults").innerHTML = list.map(function(v, i){
-      return '<button class="mrow" data-music="' + i + '">' +
-        '<img class="mthumb" src="' + esc(v.thumb) + '" alt="" loading="lazy">' +
-        '<span class="minfo"><b>' + esc(v.title) + '</b><small>' +
-        esc(v.author) + (v.dur ? " \u2022 " + fmtClock(v.dur) : "") +
-        '</small></span><span style="font-size:16px">\u25b6</span></button>';
-    }).join("");
-    document.querySelectorAll("[data-music]").forEach(function(b){
-      b.addEventListener("click", function(){
-        var v = list[+b.getAttribute("data-music")];
-        haptic(); playVideo(v.id, v.title, v.thumb);
-      });
-    });
-    var empty = $("musicEmpty");
-    if (!list.length) {
-      empty.hidden = false;
-      empty.innerHTML = "Search server \u09b8\u09be\u09a1\u09bc\u09be \u09a6\u09bf\u099a\u09cd\u099b\u09c7 \u09a8\u09be\u0964<br>YouTube \u09a5\u09c7\u0995\u09c7 \u0997\u09be\u09a8\u09c7\u09b0 link copy \u0995\u09b0\u09c7 \u0989\u09aa\u09b0\u09c7 \u09ac\u09b8\u09be\u09a8, \u09a4\u09be\u09b9\u09b2\u09c7\u0987 \u099a\u09b2\u09ac\u09c7\u0964" +
-        '<br><br><button class="btn ghost" id="musicOpenYt" style="flex:none;padding:0 18px">YouTube-\u098f \u0996\u09c1\u0981\u099c\u09c1\u09a8</button>';
-      $("musicOpenYt").addEventListener("click", function(){
-        var url = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
-        if (tg && tg.openLink) tg.openLink(url); else window.open(url, "_blank");
-      });
-    } else empty.hidden = true;
-  }
-  function musicSearch(){
-    unlockAudio(); haptic();
-    var q = $("musicQuery").value.trim();
-    if (!q) { toast("\u0997\u09be\u09a8\u09c7\u09b0 \u09a8\u09be\u09ae \u09ac\u09be YouTube link \u09a6\u09bf\u09a8"); return; }
-    var id = ytIdFrom(q);
-    if (id) { playVideo(id); return; }
-    toast("\u0996\u09c1\u0981\u099c\u099b\u09bf\u2026");
-    $("musicEmpty").hidden = true;
-    api("/api/music/search?q=" + encodeURIComponent(q)).then(function(d){
-      var list = ((d && d.results) || []).slice(0, 3).map(function(v){
-        return { id:v.videoId, title:v.title || "YouTube video",
-          author:v.channel || "", dur:v.duration,
-          thumb:v.thumbnail || ("https://i.ytimg.com/vi/" + v.videoId + "/mqdefault.jpg") };
-      }).filter(function(v){ return !!v.id; });
-      renderMusicResults(list, q);
-    }).catch(function(){ renderMusicResults([], q); });
-  }
-  $("musicPlay").addEventListener("click", musicSearch);
-  $("musicQuery").addEventListener("keydown", function(e){
-    if (e.key === "Enter") musicSearch();
-  });
 
+  paintSound();
   renderCountries();
   renderHistory();
 })();
