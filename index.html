@@ -298,6 +298,49 @@
   .hist-row .number{font-size:15.5px}
   .hist-row small{color:var(--muted);font-weight:700;display:block;margin-top:1px}
 
+
+  /* music player */
+  .msearch{display:flex;gap:9px;margin-top:13px}
+  .msearch .search{flex:1;margin-top:0}
+  .mplay{flex:none;min-height:50px;padding:0 18px;border-radius:15px;font-weight:800;color:#fff;
+    background:linear-gradient(145deg,#e05260,#b01e3c);border:1.5px solid rgba(255,217,122,.55);
+    box-shadow:0 9px 20px rgba(176,30,60,.42)}
+  .mplay:active{transform:scale(.96)}
+  .mcard{margin-top:14px;border-radius:19px;padding:15px;
+    background:linear-gradient(160deg,var(--card2),var(--card));
+    border:1.5px solid rgba(232,185,62,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
+  .mnow{display:flex;align-items:center;gap:12px}
+  .mdisc{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:25px;
+    background:radial-gradient(circle at 50% 50%,#ffd97a 0 18%,#1b2f4d 19% 62%,#0a1a30 63%);
+    border:2px solid rgba(232,185,62,.7)}
+  .mdisc.spin{animation:spin 3.2s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.mdisc.spin{animation:none}}
+  .mtitle{font-weight:800;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+  .mstatus{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:2px}
+  .ytwrap{margin-top:13px;border-radius:14px;overflow:hidden;background:#000;
+    border:1.5px solid var(--line2);aspect-ratio:16/9}
+  .ytwrap iframe{width:100%;height:100%;border:0;display:block}
+  .mcontrols{display:flex;align-items:center;gap:11px;margin-top:13px}
+  .mbtn{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:21px;color:#fff;
+    background:linear-gradient(145deg,#2ee06f,#128c4a);border:1.5px solid rgba(255,217,122,.55);
+    box-shadow:0 9px 20px rgba(18,140,74,.42)}
+  .mbtn:active{transform:scale(.94)}
+  .mseek{flex:1;min-width:0}
+  .mseek input,.mvol input{width:100%;accent-color:var(--gold);height:28px}
+  .mtime{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;font-weight:700}
+  .mvol{display:flex;align-items:center;gap:8px;margin-top:4px;color:var(--muted);font-size:15px}
+  .mvol input{flex:1}
+  .mrow{display:flex;align-items:center;gap:11px;width:100%;text-align:left;color:var(--ink);
+    background:linear-gradient(160deg,var(--card2),var(--card));
+    border:1.5px solid var(--line2);border-radius:16px;padding:11px 13px;min-height:60px}
+  .mrow:active{transform:scale(.985);border-color:rgba(232,185,62,.7)}
+  .mthumb{width:56px;height:42px;border-radius:10px;object-fit:cover;flex:none;background:#0a1a30;
+    border:1px solid var(--line2)}
+  .minfo{flex:1;min-width:0}
+  .minfo b{display:block;font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}
+  .minfo small{color:var(--muted);font-weight:700;font-size:11.5px}
+
   /* bottom nav */
   nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:40;
     background:var(--nav);backdrop-filter:blur(16px);
@@ -370,10 +413,11 @@
 
     <div class="panel">
       <div class="panel-head"><h2>❄️ Number Connection</h2><span class="online"><i></i>ONLINE</span></div>
-    <div class="seg" role="tablist" aria-label="Number type">
+    <div class="seg" role="tablist" aria-label="Live number or music">
       <button id="segLive" class="on" role="tab" aria-selected="true"><span class="live-dot"></span>LIVE NUMBER</button>
-      <button id="segPremium" role="tab" aria-selected="false">PREMIUM <span class="wa">WhatsApp</span></button>
+      <button id="segMusic" role="tab" aria-selected="false">🎵 MUSIC</button>
     </div>
+    <div id="livePane">
     <p class="mode-note bn" id="modeNote">LIVE NUMBER — 💬 এখানে শুধু WhatsApp number দেখানো হয়।</p>
 
     <label class="search">
@@ -384,6 +428,38 @@
     <div class="sec"><h2>Choose Country</h2><span id="countryCount"></span></div>
     <div class="list" id="countryList"></div>
     <div class="empty" id="noCountry" hidden>No country found.</div>
+    </div>
+    <div id="musicPane" hidden>
+    <p class="mode-note bn">🎵 গানের নাম লিখে Play চাপুন, অথবা YouTube link বসান — এখানেই audio চলবে।</p>
+    <div class="msearch">
+      <label class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="musicQuery" type="search" placeholder="গানের নাম / YouTube link…" autocomplete="off">
+      </label>
+      <button class="mplay" id="musicPlay">▶ Play</button>
+    </div>
+    <div class="mcard" id="musicCard" hidden>
+      <div class="mnow">
+        <div class="mdisc" id="musicDisc">🎵</div>
+        <div style="flex:1;min-width:0">
+          <div class="mtitle" id="musicTitle">—</div>
+          <div class="mstatus bn" id="musicStatus">Ready</div>
+        </div>
+      </div>
+      <div class="ytwrap"><div id="ytPlayer"></div></div>
+      <div class="mcontrols">
+        <button class="mbtn" id="musicToggle" aria-label="Play or pause">▶</button>
+        <div class="mseek">
+          <input id="musicSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+          <div class="mtime mono"><span id="musicCur">0:00</span><span id="musicDur">0:00</span></div>
+        </div>
+      </div>
+      <div class="mvol"><span>🔊</span><input id="musicVol" type="range" min="0" max="100" value="80" aria-label="Volume"></div>
+    </div>
+    <div class="sec" id="musicSec" hidden><h2>Results</h2><span class="bn">tap করলেই চলবে</span></div>
+    <div class="list" id="musicResults"></div>
+    <div class="empty bn" id="musicEmpty" hidden></div>
+    </div>
     </div>
   </section>
 
@@ -449,7 +525,7 @@
     <div class="wcard">
       <small>MY BALANCE</small>
       <div class="wbal" id="walletBal">৳0</div>
-      <small class="bn">Premium number নিতে balance লাগবে।</small>
+      <small class="bn">Balance দিয়ে number নেওয়া যাবে।</small>
     </div>
     <div class="sec"><h2>Add Balance</h2></div>
     <div class="methods">
@@ -533,7 +609,7 @@
     });
   }
   function loadRealCountries(){
-    ["live","premium"].forEach(function(mode){
+    ["live"].forEach(function(mode){
       api("/api/countries?type=" + mode).then(function(d){
         DATA[mode] = (d.countries || []).map(function(c){
           return { name:c.name, flag:c.flag, dial:c.dial, digits:15,
@@ -562,19 +638,11 @@
       {name:"Myanmar", flag:"🇲🇲", dial:"95", digits:11, ranges:[["9",118,"med"],["7",52,"low"]]},
       {name:"Kenya", flag:"🇰🇪", dial:"254", digits:12, ranges:[["7",96,"med"],["1",41,"low"]]},
       {name:"Benin", flag:"🇧🇯", dial:"229", digits:11, ranges:[["9",84,"med"],["6",37,"low"]]}
-    ],
-    premium: [
-      {name:"Bangladesh", flag:"🇧🇩", dial:"880", digits:13, ranges:[["17",96,"high"],["18",71,"high"],["19",48,"med"]]},
-      {name:"India", flag:"🇮🇳", dial:"91", digits:12, ranges:[["98",83,"high"],["97",57,"med"]]},
-      {name:"Indonesia", flag:"🇮🇩", dial:"62", digits:13, ranges:[["812",64,"high"],["813",39,"med"]]},
-      {name:"Vietnam", flag:"🇻🇳", dial:"84", digits:11, ranges:[["96",52,"med"],["97",34,"med"]]},
-      {name:"Philippines", flag:"🇵🇭", dial:"63", digits:12, ranges:[["91",29,"low"]]},
-      {name:"Nigeria", flag:"🇳🇬", dial:"234", digits:13, ranges:[["80",23,"low"]]}
     ]
   };
 
   /* demo ranges -> same object shape as real API (service shown clearly) */
-  ["live","premium"].forEach(function(m){
+  ["live"].forEach(function(m){
     DATA[m].forEach(function(c){
       c.ranges = c.ranges.map(function(r, i){
         var svc = "WhatsApp"; /* WhatsApp only (MD 2026-12-26) */
@@ -639,6 +707,37 @@
     return "low";
   }
 
+
+  /* ---------- OTP notification sound (computer-style ding) ---------- */
+  var audioCtx = null;
+  function unlockAudio(){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch(e){}
+  }
+  document.addEventListener("pointerdown", unlockAudio, { passive:true });
+  function otpSound(){
+    unlockAudio();
+    if (navigator.vibrate) { try { navigator.vibrate([180, 90, 180]); } catch(e){} }
+    if (!audioCtx) return;
+    try {
+      var now = audioCtx.currentTime;
+      [[880, 0], [1318.5, 0.16]].forEach(function(note){
+        var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = "sine"; osc.frequency.value = note[0];
+        var start = now + note[1];
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.5, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(start); osc.stop(start + 0.6);
+      });
+    } catch(e){}
+  }
+
   /* ---------- views ---------- */
   function show(view){
     ["home","ranges","numbers","history","wallet","support"].forEach(function(v){
@@ -674,7 +773,7 @@
           ' <span class="ccode">+' + c.dial + '</span></span>' +
           '<span class="cbadges">' + svcBadges(c.services) + '</span>' +
           '<span class="cstock">' + stockOf(c).toLocaleString() +
-          (state.mode === "live" ? ' hits' : ' numbers in stock') +
+          ' hits' +
           ' • ' + c.ranges.length + ' ranges</span></span>' +
         trafficPill(bestTraffic(c)) +
         '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg>' +
@@ -691,19 +790,18 @@
   }
   $("search").addEventListener("input", renderCountries);
 
-  function setMode(mode){
-    state.mode = mode;
-    $("segLive").classList.toggle("on", mode === "live");
-    $("segPremium").classList.toggle("on", mode === "premium");
-    $("segLive").setAttribute("aria-selected", mode === "live");
-    $("segPremium").setAttribute("aria-selected", mode === "premium");
-    $("modeNote").textContent = mode === "live"
-      ? "LIVE NUMBER — 💬 শুধু WhatsApp number। প্রতিটা range-এ দেশের নাম লেখা আছে।"
-      : "PREMIUM — 💬 শুধু WhatsApp-এর জন্য। প্রতিটা range-এ দেশের নাম লেখা আছে।";
-    haptic(); renderCountries();
+  function setTab(tab){
+    $("segLive").classList.toggle("on", tab === "live");
+    $("segMusic").classList.toggle("on", tab === "music");
+    $("segLive").setAttribute("aria-selected", tab === "live");
+    $("segMusic").setAttribute("aria-selected", tab === "music");
+    $("livePane").hidden = tab !== "live";
+    $("musicPane").hidden = tab !== "music";
+    haptic();
+    if (tab === "live") renderCountries();
   }
-  $("segLive").addEventListener("click", function(){ setMode("live"); });
-  $("segPremium").addEventListener("click", function(){ setMode("premium"); });
+  $("segLive").addEventListener("click", function(){ setTab("live"); });
+  $("segMusic").addEventListener("click", function(){ setTab("music"); });
 
   /* ---------- ranges ---------- */
   function openCountry(name){
@@ -713,7 +811,7 @@
     $("rangeFlag").textContent = state.country.flag;
     $("rangeTitle").textContent = state.country.name;
     $("rangeSub").textContent = "+" + state.country.dial + " • " +
-      (state.mode === "live" ? "LIVE NUMBER" : "PREMIUM WhatsApp") + " • Choose a range";
+      "LIVE NUMBER" + " • Choose a range";
     $("rangeList").innerHTML = state.country.ranges.map(function(r){
       return '<div class="rcard" data-range="' + r.range + '" data-service="' +
         esc(r.service || "") + '" role="button" style="cursor:pointer"><div class="rinfo">' +
@@ -723,7 +821,7 @@
           (r.dial || state.country.dial) + '</span></div>' +
         '<div class="rnum mono">+' + r.range + '••••••</div>' +
         '<div class="rmeta">' + trafficPill(r.traffic) + '<span>' + r.stock +
-          (state.mode === "live" ? ' hits' : ' in stock') + '</span></div></div>' +
+          ' hits' + '</span></div></div>' +
         '<button class="get" data-range="' + r.range + '" data-service="' +
           esc(r.service || "") + '">Get Number</button></div>';
     }).join("");
@@ -760,13 +858,14 @@
     $("numFlag").textContent = state.country.flag;
     $("numTitle").textContent = state.country.flag + " " + state.country.name +
       (state.service ? " • " + state.service : "") + " Numbers";
-    $("numSub").textContent = (state.mode === "live" ? "LIVE NUMBER" : "PREMIUM WhatsApp") +
+    $("numSub").textContent = "LIVE NUMBER" +
       " • Waiting for OTP…";
     $("lockRange").textContent = "+" + state.range + "••••••";
     renderNumbers(); renderHistory(); startTimer(); startOtpPoll();
     show("numbers");
   }
   function takeNumbers(range, service){
+    unlockAudio();
     state.range = range;
     state.service = "WhatsApp"; /* WhatsApp only */
     if (REAL) {
@@ -894,7 +993,7 @@
     if (!waiting.length) { toast("সব number-এ OTP এসে গেছে"); return; }
     toast("OTP আসছে…");
     setTimeout(function(){
-      waiting[0].otp = String(Math.floor(100000 + Math.random() * 900000));
+      waiting[0].otp = String(Math.floor(100000 + Math.random() * 900000)); otpSound();
       if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
       renderNumbers();
       toast("OTP received: " + waiting[0].otp);
@@ -913,7 +1012,7 @@
     $("historyList").innerHTML = state.history.slice(0, 20).map(function(h){
       return '<div class="hist-row"><span class="flag" style="width:40px;height:40px;font-size:21px">' + h.flag + '</span>' +
         '<span style="flex:1;min-width:0"><span class="number mono">' + h.number + '</span>' +
-        '<small>' + h.country + ' • ' + (h.mode === "live" ? "LIVE" : "PREMIUM") + ' • ' + h.when + '</small></span></div>';
+        '<small>' + h.country + ' • ' + "LIVE" + ' • ' + h.when + '</small></span></div>';
     }).join("");
   }
   document.querySelectorAll("[data-pay]").forEach(function(b){
@@ -935,7 +1034,7 @@
         api("/api/otp?type=" + state.mode + "&number=" +
             encodeURIComponent(item.number)).then(function(d){
           if (d.otp && !item.otp) {
-            item.otp = d.otp; renderNumbers();
+            item.otp = d.otp; otpSound(); renderNumbers();
             toast("OTP received: " + d.otp);
             if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
           }
@@ -951,6 +1050,177 @@
     var sim = $("simOtp"); if (sim) sim.style.display = "none";
     loadRealCountries();
   }
+
+  /* ---------- MUSIC: YouTube audio player (official embed only) ---------- */
+  var ytPlayer = null, ytReady = false, ytPending = null, ytTimer = null, ytPlaying = false;
+  function ytIdFrom(text){
+    text = String(text || "").trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
+    var m = text.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/|youtube-nocookie\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+  function loadYtApi(cb){
+    if (window.YT && window.YT.Player) { cb(); return; }
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){ if (prev) prev(); cb(); };
+    if (!document.getElementById("ytApiScript")) {
+      var s = document.createElement("script");
+      s.id = "ytApiScript"; s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
+  }
+  function fmtClock(s){
+    s = Math.max(0, Math.floor(s || 0));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  function ytTick(){
+    if (!ytPlayer || !ytReady) return;
+    try {
+      var dur = ytPlayer.getDuration() || 0, cur = ytPlayer.getCurrentTime() || 0;
+      $("musicDur").textContent = fmtClock(dur);
+      $("musicCur").textContent = fmtClock(cur);
+      if (dur > 0 && document.activeElement !== $("musicSeek"))
+        $("musicSeek").value = String(cur / dur * 100);
+      var data = ytPlayer.getVideoData && ytPlayer.getVideoData();
+      if (data && data.title) $("musicTitle").textContent = data.title;
+    } catch(e){}
+  }
+  function playVideo(id, title){
+    unlockAudio();
+    $("musicCard").hidden = false;
+    $("musicTitle").textContent = title || "YouTube audio";
+    $("musicStatus").textContent = "Loading…";
+    loadYtApi(function(){
+      if (!ytPlayer) {
+        ytPending = id;
+        ytPlayer = new YT.Player("ytPlayer", {
+          host: "https://www.youtube-nocookie.com",
+          videoId: id,
+          playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+          events: {
+            onReady: function(e){
+              ytReady = true;
+              e.target.setVolume(+$("musicVol").value);
+              e.target.playVideo();
+              clearInterval(ytTimer); ytTimer = setInterval(ytTick, 500);
+            },
+            onStateChange: function(e){
+              ytPlaying = e.data === YT.PlayerState.PLAYING;
+              $("musicToggle").textContent = ytPlaying ? "⏸" : "▶";
+              $("musicDisc").classList.toggle("spin", ytPlaying);
+              $("musicStatus").textContent = ytPlaying ? "▶ চলছে" :
+                (e.data === YT.PlayerState.ENDED ? "শেষ" : "Paused");
+              ytTick();
+            },
+            onError: function(){
+              $("musicStatus").textContent = "এই video-টা embed-এ চলবে না — অন্য link/search দিন।";
+              toast("এই video চলবে না, অন্য একটা দিন");
+            }
+          }
+        });
+      } else if (ytReady) {
+        ytPlayer.loadVideoById(id);
+      } else {
+        ytPending = id;
+      }
+    });
+  }
+  $("musicToggle").addEventListener("click", function(){
+    unlockAudio(); haptic();
+    if (!ytPlayer || !ytReady) return;
+    if (ytPlaying) ytPlayer.pauseVideo(); else ytPlayer.playVideo();
+  });
+  $("musicSeek").addEventListener("input", function(){
+    if (!ytPlayer || !ytReady) return;
+    var dur = ytPlayer.getDuration() || 0;
+    if (dur > 0) ytPlayer.seekTo(dur * (+this.value) / 100, true);
+  });
+  $("musicVol").addEventListener("input", function(){
+    if (ytPlayer && ytReady) ytPlayer.setVolume(+this.value);
+  });
+  /* No-key search: public Piped/Invidious instances, first that answers wins.
+     Playback itself is always the official YouTube embed. */
+  var SEARCH_APIS = [
+    { kind:"piped", base:"https://pipedapi.kavin.rocks" },
+    { kind:"piped", base:"https://api.piped.yt" },
+    { kind:"piped", base:"https://pipedapi-libre.kavin.rocks" },
+    { kind:"invidious", base:"https://invidious.f5.si" },
+    { kind:"invidious", base:"https://inv.nadeko.net" },
+    { kind:"invidious", base:"https://invidious.privacyredirect.com" }
+  ];
+  function searchOne(api, q){
+    var url = api.kind === "piped"
+      ? api.base + "/search?q=" + encodeURIComponent(q) + "&filter=videos"
+      : api.base + "/api/v1/search?q=" + encodeURIComponent(q) + "&type=video";
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var killer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 7000) : null;
+    return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function(r){
+      if (killer) clearTimeout(killer);
+      if (!r.ok) throw new Error("search " + r.status);
+      return r.json();
+    }).then(function(d){
+      var items = api.kind === "piped" ? (d.items || []) : (Array.isArray(d) ? d : []);
+      return items.map(function(it){
+        var id = api.kind === "piped"
+          ? ytIdFrom(it.url || "") : it.videoId;
+        if (!id) return null;
+        return { id:id, title:it.title || "YouTube video",
+          author:it.uploaderName || it.author || "",
+          dur:it.duration != null ? it.duration : it.lengthSeconds,
+          thumb:"https://i.ytimg.com/vi/" + id + "/mqdefault.jpg" };
+      }).filter(Boolean).slice(0, 15);
+    });
+  }
+  function renderMusicResults(list, q){
+    $("musicSec").hidden = !list.length;
+    $("musicResults").innerHTML = list.map(function(v, i){
+      return '<button class="mrow" data-music="' + i + '">' +
+        '<img class="mthumb" src="' + v.thumb + '" alt="" loading="lazy">' +
+        '<span class="minfo"><b>' + esc(v.title) + '</b><small>' +
+        esc(v.author) + (v.dur ? " • " + fmtClock(v.dur) : "") +
+        '</small></span><span style="font-size:19px">▶</span></button>';
+    }).join("");
+    document.querySelectorAll("[data-music]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var v = list[+b.getAttribute("data-music")];
+        haptic(); playVideo(v.id, v.title);
+      });
+    });
+    var empty = $("musicEmpty");
+    if (!list.length) {
+      empty.hidden = false;
+      empty.innerHTML = "Search server সাড়া দিচ্ছে না।<br>YouTube থেকে গানের link copy করে উপরে বসান, তাহলেই চলবে।" +
+        '<br><br><button class="btn ghost" id="musicOpenYt" style="flex:none;padding:0 18px">YouTube-এ খুঁজুন</button>';
+      $("musicOpenYt").addEventListener("click", function(){
+        var url = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+        if (tg && tg.openLink) tg.openLink(url); else window.open(url, "_blank");
+      });
+    } else empty.hidden = true;
+  }
+  function musicSearch(){
+    unlockAudio(); haptic();
+    var q = $("musicQuery").value.trim();
+    if (!q) { toast("গানের নাম বা YouTube link দিন"); return; }
+    var id = ytIdFrom(q);
+    if (id) { playVideo(id); return; }
+    toast("খুঁজছি…");
+    $("musicEmpty").hidden = true;
+    var chain = Promise.reject(new Error("start"));
+    SEARCH_APIS.forEach(function(api){
+      chain = chain.catch(function(){ return searchOne(api, q).then(function(list){
+        if (!list.length) throw new Error("empty");
+        return list;
+      }); });
+    });
+    chain.then(function(list){ renderMusicResults(list, q); })
+      .catch(function(){ renderMusicResults([], q); });
+  }
+  $("musicPlay").addEventListener("click", musicSearch);
+  $("musicQuery").addEventListener("keydown", function(e){
+    if (e.key === "Enter") musicSearch();
+  });
+
   renderCountries();
   renderHistory();
 })();
