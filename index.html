@@ -331,14 +331,14 @@
   .mtime{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;font-weight:700}
   .mvol{display:flex;align-items:center;gap:8px;margin-top:4px;color:var(--muted);font-size:15px}
   .mvol input{flex:1}
-  .mrow{display:flex;align-items:center;gap:11px;width:100%;text-align:left;color:var(--ink);
+  .mrow{display:flex;align-items:center;gap:9px;width:100%;text-align:left;color:var(--ink);
     background:linear-gradient(160deg,var(--card2),var(--card));
-    border:1.5px solid var(--line2);border-radius:16px;padding:11px 13px;min-height:60px}
+    border:1.5px solid var(--line2);border-radius:13px;padding:7px 9px;min-height:48px}
   .mrow:active{transform:scale(.985);border-color:rgba(232,185,62,.7)}
-  .mthumb{width:56px;height:42px;border-radius:10px;object-fit:cover;flex:none;background:#0a1a30;
+  .mthumb{width:44px;height:33px;border-radius:10px;object-fit:cover;flex:none;background:#0a1a30;
     border:1px solid var(--line2)}
   .minfo{flex:1;min-width:0}
-  .minfo b{display:block;font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}
+  .minfo b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.3;overflow-wrap:anywhere}
   .minfo small{color:var(--muted);font-weight:700;font-size:11.5px}
 
   /* bottom nav */
@@ -1139,47 +1139,17 @@
   $("musicVol").addEventListener("input", function(){
     if (ytPlayer && ytReady) ytPlayer.setVolume(+this.value);
   });
-  /* No-key search: public Piped/Invidious instances, first that answers wins.
+  /* Server-side search: bot API returns exactly 3 compact results.
      Playback itself is always the official YouTube embed. */
-  var SEARCH_APIS = [
-    { kind:"piped", base:"https://pipedapi.kavin.rocks" },
-    { kind:"piped", base:"https://api.piped.yt" },
-    { kind:"piped", base:"https://pipedapi-libre.kavin.rocks" },
-    { kind:"invidious", base:"https://invidious.f5.si" },
-    { kind:"invidious", base:"https://inv.nadeko.net" },
-    { kind:"invidious", base:"https://invidious.privacyredirect.com" }
-  ];
-  function searchOne(api, q){
-    var url = api.kind === "piped"
-      ? api.base + "/search?q=" + encodeURIComponent(q) + "&filter=videos"
-      : api.base + "/api/v1/search?q=" + encodeURIComponent(q) + "&type=video";
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var killer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 7000) : null;
-    return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function(r){
-      if (killer) clearTimeout(killer);
-      if (!r.ok) throw new Error("search " + r.status);
-      return r.json();
-    }).then(function(d){
-      var items = api.kind === "piped" ? (d.items || []) : (Array.isArray(d) ? d : []);
-      return items.map(function(it){
-        var id = api.kind === "piped"
-          ? ytIdFrom(it.url || "") : it.videoId;
-        if (!id) return null;
-        return { id:id, title:it.title || "YouTube video",
-          author:it.uploaderName || it.author || "",
-          dur:it.duration != null ? it.duration : it.lengthSeconds,
-          thumb:"https://i.ytimg.com/vi/" + id + "/mqdefault.jpg" };
-      }).filter(Boolean).slice(0, 15);
-    });
-  }
   function renderMusicResults(list, q){
+    list = (list || []).slice(0, 3);
     $("musicSec").hidden = !list.length;
     $("musicResults").innerHTML = list.map(function(v, i){
       return '<button class="mrow" data-music="' + i + '">' +
-        '<img class="mthumb" src="' + v.thumb + '" alt="" loading="lazy">' +
+        '<img class="mthumb" src="' + esc(v.thumb) + '" alt="" loading="lazy">' +
         '<span class="minfo"><b>' + esc(v.title) + '</b><small>' +
-        esc(v.author) + (v.dur ? " • " + fmtClock(v.dur) : "") +
-        '</small></span><span style="font-size:19px">▶</span></button>';
+        esc(v.author) + (v.dur ? " \u2022 " + fmtClock(v.dur) : "") +
+        '</small></span><span style="font-size:16px">\u25b6</span></button>';
     }).join("");
     document.querySelectorAll("[data-music]").forEach(function(b){
       b.addEventListener("click", function(){
@@ -1190,8 +1160,8 @@
     var empty = $("musicEmpty");
     if (!list.length) {
       empty.hidden = false;
-      empty.innerHTML = "Search server সাড়া দিচ্ছে না।<br>YouTube থেকে গানের link copy করে উপরে বসান, তাহলেই চলবে।" +
-        '<br><br><button class="btn ghost" id="musicOpenYt" style="flex:none;padding:0 18px">YouTube-এ খুঁজুন</button>';
+      empty.innerHTML = "Search server \u09b8\u09be\u09a1\u09bc\u09be \u09a6\u09bf\u099a\u09cd\u099b\u09c7 \u09a8\u09be\u0964<br>YouTube \u09a5\u09c7\u0995\u09c7 \u0997\u09be\u09a8\u09c7\u09b0 link copy \u0995\u09b0\u09c7 \u0989\u09aa\u09b0\u09c7 \u09ac\u09b8\u09be\u09a8, \u09a4\u09be\u09b9\u09b2\u09c7\u0987 \u099a\u09b2\u09ac\u09c7\u0964" +
+        '<br><br><button class="btn ghost" id="musicOpenYt" style="flex:none;padding:0 18px">YouTube-\u098f \u0996\u09c1\u0981\u099c\u09c1\u09a8</button>';
       $("musicOpenYt").addEventListener("click", function(){
         var url = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
         if (tg && tg.openLink) tg.openLink(url); else window.open(url, "_blank");
@@ -1201,20 +1171,19 @@
   function musicSearch(){
     unlockAudio(); haptic();
     var q = $("musicQuery").value.trim();
-    if (!q) { toast("গানের নাম বা YouTube link দিন"); return; }
+    if (!q) { toast("\u0997\u09be\u09a8\u09c7\u09b0 \u09a8\u09be\u09ae \u09ac\u09be YouTube link \u09a6\u09bf\u09a8"); return; }
     var id = ytIdFrom(q);
     if (id) { playVideo(id); return; }
-    toast("খুঁজছি…");
+    toast("\u0996\u09c1\u0981\u099c\u099b\u09bf\u2026");
     $("musicEmpty").hidden = true;
-    var chain = Promise.reject(new Error("start"));
-    SEARCH_APIS.forEach(function(api){
-      chain = chain.catch(function(){ return searchOne(api, q).then(function(list){
-        if (!list.length) throw new Error("empty");
-        return list;
-      }); });
-    });
-    chain.then(function(list){ renderMusicResults(list, q); })
-      .catch(function(){ renderMusicResults([], q); });
+    api("/api/music/search?q=" + encodeURIComponent(q)).then(function(d){
+      var list = ((d && d.results) || []).slice(0, 3).map(function(v){
+        return { id:v.videoId, title:v.title || "YouTube video",
+          author:v.channel || "", dur:v.duration,
+          thumb:v.thumbnail || ("https://i.ytimg.com/vi/" + v.videoId + "/mqdefault.jpg") };
+      }).filter(function(v){ return !!v.id; });
+      renderMusicResults(list, q);
+    }).catch(function(){ renderMusicResults([], q); });
   }
   $("musicPlay").addEventListener("click", musicSearch);
   $("musicQuery").addEventListener("keydown", function(e){
