@@ -40,33 +40,38 @@
       conic-gradient(from 150deg at 84% 100%,transparent 0 38deg,rgba(4,26,34,.9) 38deg 62deg,transparent 62deg),
       conic-gradient(from 150deg at 97% 100%,transparent 0 38deg,rgba(4,26,34,.85) 38deg 62deg,transparent 62deg),
       linear-gradient(180deg,transparent 55%,rgba(3,14,28,.92));}
-  /* ===== falling snow: 3 light transform-animated layers, slow gentle drift ===== */
-  .snow{position:fixed;inset:0;z-index:0;opacity:.55;pointer-events:none;overflow:hidden}
+  /* ===== winter falling snow: light, behind content only, clean cards (no snow pile) ===== */
+  .snow{position:fixed;inset:0;z-index:0;opacity:.9;pointer-events:none;overflow:hidden}
   .snow i{position:absolute;left:-40px;right:-40px;bottom:0;display:block;
     background-repeat:repeat;will-change:transform}
-  .snow i:nth-child(1){opacity:.55;background-size:260px 260px;
+  .snow i:nth-child(1){opacity:.7;background-size:240px 240px;
     background-image:
-      radial-gradient(2px 2px at 30px 40px,#fff 50%,transparent 52%),
-      radial-gradient(1.6px 1.6px at 150px 110px,#eaf4ff 50%,transparent 52%),
-      radial-gradient(2.2px 2.2px at 220px 190px,#fff 50%,transparent 52%),
-      radial-gradient(1.4px 1.4px at 80px 230px,#dbeeff 50%,transparent 52%);
-    top:-520px;animation:snow1 34s linear infinite}
-  .snow i:nth-child(2){opacity:.75;background-size:200px 200px;
+      radial-gradient(2.6px 2.6px at 30px 40px,#fff 50%,transparent 52%),
+      radial-gradient(2px 2px at 110px 90px,#eaf4ff 50%,transparent 52%),
+      radial-gradient(2.8px 2.8px at 190px 150px,#fff 50%,transparent 52%),
+      radial-gradient(1.8px 1.8px at 70px 200px,#dbeeff 50%,transparent 52%),
+      radial-gradient(2.2px 2.2px at 220px 30px,#fff 50%,transparent 52%),
+      radial-gradient(1.7px 1.7px at 150px 225px,#eaf4ff 50%,transparent 52%);
+    top:-480px;animation:snow1 32s linear infinite}
+  .snow i:nth-child(2){opacity:.85;background-size:190px 190px;
     background-image:
-      radial-gradient(2.6px 2.6px at 50px 70px,#fff 50%,transparent 52%),
-      radial-gradient(2px 2px at 160px 30px,#fff 50%,transparent 52%),
-      radial-gradient(1.8px 1.8px at 120px 160px,#eaf4ff 50%,transparent 52%);
-    top:-600px;animation:snow2 26s linear infinite}
-  .snow i:nth-child(3){opacity:.9;background-size:320px 320px;
+      radial-gradient(3.2px 3.2px at 45px 60px,#fff 50%,transparent 52%),
+      radial-gradient(2.5px 2.5px at 140px 25px,#fff 50%,transparent 52%),
+      radial-gradient(2.3px 2.3px at 105px 135px,#eaf4ff 50%,transparent 52%),
+      radial-gradient(2.8px 2.8px at 170px 170px,#fff 50%,transparent 52%),
+      radial-gradient(2px 2px at 20px 160px,#dbeeff 50%,transparent 52%);
+    top:-570px;animation:snow2 25s linear infinite}
+  .snow i:nth-child(3){opacity:1;background-size:300px 300px;
     background-image:
-      radial-gradient(3.4px 3.4px at 90px 60px,rgba(255,255,255,.95) 50%,transparent 52%),
-      radial-gradient(2.8px 2.8px at 250px 200px,rgba(255,255,255,.9) 50%,transparent 52%),
-      radial-gradient(2.4px 2.4px at 170px 290px,rgba(234,244,255,.9) 50%,transparent 52%);
-    top:-640px;animation:snow3 20s linear infinite}
+      radial-gradient(4.2px 4.2px at 80px 55px,rgba(255,255,255,.95) 50%,transparent 52%),
+      radial-gradient(3.4px 3.4px at 230px 180px,rgba(255,255,255,.92) 50%,transparent 52%),
+      radial-gradient(3px 3px at 160px 265px,rgba(234,244,255,.92) 50%,transparent 52%),
+      radial-gradient(3.8px 3.8px at 275px 40px,rgba(255,255,255,.9) 50%,transparent 52%);
+    top:-600px;animation:snow3 19s linear infinite}
   /* fall distance = exact tile multiples -> seamless loop; slow gentle drift */
-  @keyframes snow1{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(16px,260px,0)}100%{transform:translate3d(0,520px,0)}}
-  @keyframes snow2{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-14px,300px,0)}100%{transform:translate3d(0,600px,0)}}
-  @keyframes snow3{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,320px,0)}100%{transform:translate3d(0,640px,0)}}
+  @keyframes snow1{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(16px,240px,0)}100%{transform:translate3d(0,480px,0)}}
+  @keyframes snow2{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-14px,285px,0)}100%{transform:translate3d(0,570px,0)}}
+  @keyframes snow3{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,300px,0)}100%{transform:translate3d(0,600px,0)}}
   @media (prefers-reduced-motion:reduce){.snow i{animation:none}}
   button,input{font:inherit}
   button{cursor:pointer;border:0;background:none;color:inherit}
@@ -314,7 +319,24 @@
     font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
 
   /* clean cards: no snow pile on card edges (Boss 2026-12-27) */
-  .soundbtn{margin-left:auto;flex:none;display:flex;align-items:center;gap:7px;min-height:44px;
+  .wcard{border-radius:22px;padding:20px;color:#fff;margin-top:14px;position:relative;overflow:hidden;
+    background:linear-gradient(145deg,#123a66,#0a2342);border:1.5px solid rgba(232,185,62,.55);
+    box-shadow:0 16px 38px rgba(0,0,0,.45)}
+  .wcard::after{content:"❄";position:absolute;right:18px;top:12px;font-size:30px;color:rgba(255,255,255,.35)}
+  .wcard small{font-weight:700;opacity:.88;font-size:12.5px}
+  .wbal{font-size:38px;font-weight:900;color:#ffd97a;margin:4px 0}
+  .wmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .wmeta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:800}
+  .methods{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .method{min-height:58px;border-radius:16px;padding:10px;font-weight:900;font-size:16px;color:#fff;
+    background:linear-gradient(145deg,#173d68,#0c2748);border:1.5px solid var(--line2)}
+  .method span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .method.on{border-color:var(--gold);color:#ffd97a;box-shadow:inset 0 0 0 1px var(--gold)}
+  .wform{display:grid;gap:9px;margin-top:12px}
+  .wform input{width:100%;min-height:48px;border-radius:14px;padding:0 14px;color:var(--ink);
+    background:rgba(5,16,32,.65);border:1.5px solid var(--line2);font-size:15px;font-weight:700;outline:none}
+  .wform input:focus{border-color:var(--gold)}
+  .soundbtn{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;
     padding:8px 13px;border-radius:99px;font-weight:800;font-size:13px;color:#ffd97a;
     background:linear-gradient(145deg,rgba(38,32,20,.9),rgba(14,32,56,.9));
     border:1.5px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.4)}
@@ -338,6 +360,7 @@
   @media(max-width:370px){
     .hname{font-size:13.5px}.avatar{width:36px;height:36px;font-size:20px}
     .profile{padding-right:11px}.bal{padding:7px 11px 7px 7px;font-size:13.5px}
+    #soundLbl{display:none}.soundbtn{padding:8px 11px}.hsub{display:none}
     .panel-head h2{font-size:16.5px}.hero h1{font-size:29px}
     .seg button{font-size:12px}.get{padding:0 12px;font-size:13px}
   }
@@ -355,6 +378,7 @@
           <div class="hsub" id="hsub">LIVE NUMBER • WHATSAPP</div>
         </div>
       </div>
+      <button class="bal" id="balBtn" aria-label="Balance"><span class="coin">৳</span><span id="balAmt">৳0.00</span></button>
       <button class="soundbtn" id="soundBtn" aria-label="OTP sound on/off"><span id="soundIcon">🔊</span> <span id="soundLbl">Sound ON</span></button>
     </div>
   </header>
@@ -474,6 +498,28 @@
   </section>
 
 
+  <!-- WALLET -->
+  <section class="view" id="view-wallet">
+    <div class="wcard">
+      <small>MY BALANCE</small>
+      <div class="wbal" id="walletBal">৳0.00</div>
+      <small class="bn">OTP আর invite থেকে balance এখানে জমবে।</small>
+      <div class="wmeta"><span>👥 Invites: <b id="walletInvites">0</b></span><span>🎁 Per invite: <b id="walletReward">0.20</b> TK</span><span>💸 Min withdraw: <b id="walletMin">10</b> TK</span></div>
+    </div>
+    <div class="sec"><h2>Withdraw Balance</h2></div>
+    <div class="methods" id="walletMethods"></div>
+    <div class="wform">
+      <input id="withdrawAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Amount (TK)">
+      <input id="withdrawNumber" type="tel" inputmode="tel" placeholder="Account number">
+      <button class="btn primary" id="withdrawBtn" style="width:100%">Withdraw Request পাঠাও</button>
+    </div>
+    <div class="scard">
+      <h3>Invite Friend</h3>
+      <p class="bn">বন্ধুকে invite করলে প্রতি invite-এ bonus balance পাবেন।</p>
+      <button class="btn primary" id="inviteBtn" style="width:100%;margin-top:13px">Copy Invite Link</button>
+    </div>
+  </section>
+
   <!-- SUPPORT -->
   <section class="view" id="view-support">
     <div class="sec" style="margin-top:14px"><h2>Support</h2></div>
@@ -506,6 +552,10 @@
     <span class="badge" id="navBadge" hidden>3</span>
   </button>
 
+  <button data-nav="wallet">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="15" r="1" fill="currentColor"/></svg>
+    Wallet
+  </button>
   <button data-nav="support">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 0-9 9"/><path d="M21 3v6h-6"/><path d="M12 8v4l3 2"/></svg>
     Support
@@ -545,6 +595,69 @@
       $("statAllTime").textContent = (d.all_time || 0).toLocaleString();
     }).catch(function(){});
   }
+  /* Wallet + balance (ager moto, real backend balance) */
+  var walletData = { balance:0, total_invites:0, refer_reward:0.2, min_withdraw:10, methods:["bKash","Binance"], invite_link:"" };
+  var withdrawMethod = "";
+  function fmtTk(v){ return "৳" + Number(v || 0).toFixed(2); }
+  function paintWallet(){
+    $("balAmt").textContent = fmtTk(walletData.balance);
+    $("walletBal").textContent = fmtTk(walletData.balance);
+    $("walletInvites").textContent = walletData.total_invites || 0;
+    $("walletReward").textContent = Number(walletData.refer_reward || 0).toFixed(2);
+    $("walletMin").textContent = Number(walletData.min_withdraw || 0).toFixed(2).replace(/\.00$/,"");
+    /* Boss 2026-12-28: withdraw = bKash + Binance only (Nagad bad).
+       Purano backend Nagad pathaleo ekhane Binance hoye jabe. */
+    var methods = [];
+    (walletData.methods && walletData.methods.length ? walletData.methods : ["bKash","Binance"]).forEach(function(m){
+      var low = String(m).trim().toLowerCase();
+      var name = low === "bkash" ? "bKash" : (low === "binance" || low === "nagad") ? "Binance" : "";
+      if (name && methods.indexOf(name) < 0) methods.push(name);
+    });
+    if (!methods.length) methods = ["bKash","Binance"];
+    if (methods.indexOf(withdrawMethod) < 0) withdrawMethod = methods[0];
+    var methodIcon = { bKash:"📱", Binance:"💱" };
+    $("walletMethods").innerHTML = methods.map(function(m){
+      return '<button class="method' + (m === withdrawMethod ? " on" : "") + '" data-method="' + esc(m) + '">' + (methodIcon[m] || "") + " " + esc(m) + '<span>Withdraw</span></button>';
+    }).join("");
+    var acc = $("withdrawNumber");
+    if (withdrawMethod === "Binance") {
+      acc.type = "text"; acc.inputMode = "email";
+      acc.placeholder = "Binance UID / Email / Phone";
+    } else {
+      acc.type = "tel"; acc.inputMode = "tel";
+      acc.placeholder = "bKash number (01XXXXXXXXX)";
+    }
+    document.querySelectorAll("[data-method]").forEach(function(b){
+      b.addEventListener("click", function(){ withdrawMethod = b.getAttribute("data-method"); paintWallet(); haptic(); });
+    });
+  }
+  function loadWallet(){
+    paintWallet();
+    if (!REAL) return;
+    api("/api/wallet").then(function(d){ walletData = d || walletData; paintWallet(); })
+      .catch(function(){ toast("Balance load হচ্ছে না"); });
+  }
+  $("balBtn").addEventListener("click", function(){ haptic(); show("wallet"); });
+  $("inviteBtn").addEventListener("click", function(){
+    if (walletData.invite_link) copyText(walletData.invite_link, "Invite link copied");
+    else { loadWallet(); toast("Invite link load হচ্ছে, আবার tap করো"); }
+  });
+  $("withdrawBtn").addEventListener("click", function(){
+    var amount = parseFloat($("withdrawAmount").value), number = $("withdrawNumber").value.trim();
+    if (!withdrawMethod) return toast("Method বেছে নাও");
+    if (!(amount > 0)) return toast("সঠিক amount দাও");
+    if (amount < Number(walletData.min_withdraw || 10)) return toast("Minimum withdraw " + walletData.min_withdraw + " TK");
+    if (amount > Number(walletData.balance || 0)) return toast("Balance কম আছে");
+    if (number.length < 6 || number.length > 64 || /\s/.test(number)) return toast(withdrawMethod === "Binance" ? "সঠিক Binance UID / Email / Phone দাও" : "সঠিক bKash number দাও");
+    var btn = $("withdrawBtn"); btn.disabled = true; btn.textContent = "পাঠানো হচ্ছে...";
+    api("/api/withdraw", { method:"POST", body: JSON.stringify({ method:withdrawMethod, amount:amount, number:number }) })
+      .then(function(d){
+        walletData.balance = d.balance; paintWallet();
+        $("withdrawAmount").value = ""; $("withdrawNumber").value = "";
+        toast("✅ Withdraw request পাঠানো হয়েছে");
+      }).catch(function(){ toast("Withdraw হয়নি, আবার চেষ্টা করো"); })
+      .finally(function(){ btn.disabled = false; btn.textContent = "Withdraw Request পাঠাও"; });
+  });
   var countryCache = {};
   try { countryCache = JSON.parse(sessionStorage.getItem("maCountries") || "{}"); } catch(e){}
   function loadRealCountries(service){
@@ -698,14 +811,15 @@
 
   /* ---------- views ---------- */
   function show(view){
-    ["home","ranges","numbers","history","support"].forEach(function(v){
+    ["home","ranges","numbers","history","wallet","support"].forEach(function(v){
       $("view-" + v).classList.toggle("on", v === view);
     });
-    var navFor = {home:"home", ranges:"home", numbers:"history", history:"history", support:"support"};
+    var navFor = {home:"home", ranges:"home", numbers:"history", history:"history", wallet:"wallet", support:"support"};
     document.querySelectorAll("nav button").forEach(function(b){
       b.classList.toggle("on", b.getAttribute("data-nav") === navFor[view]);
     });
     window.scrollTo({top:0});
+    if (view === "wallet") loadWallet();
     if (view === "history") { loadMyNumbers(); startHistPoll(); }
     else stopHistPoll();
   }
@@ -1069,7 +1183,7 @@
             state.history.length === 0;
           state.histOtpSeen[h.number + ":" + h.otp] = 1;
           if (!firstLoad) {
-            otpSound(); loadStats();
+            otpSound(); loadStats(); loadWallet();
             toast("OTP received: " + h.otp);
             if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
           }
@@ -1097,7 +1211,7 @@
             encodeURIComponent(item.number)).then(function(d){
           var code = extractOtp(d.otp);
           if (code && !item.otp) {
-            item.otp = code; otpSound(); renderNumbers(); loadMyNumbers(); loadStats();
+            item.otp = code; otpSound(); renderNumbers(); loadMyNumbers(); loadStats(); loadWallet();
             toast("OTP received: " + code);
             if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
           }
@@ -1114,6 +1228,7 @@
     loadRealCountries();
     loadMyNumbers();
     loadStats();
+    loadWallet();
   }
 
 
