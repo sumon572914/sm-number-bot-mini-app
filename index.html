@@ -41,7 +41,7 @@
       conic-gradient(from 150deg at 97% 100%,transparent 0 38deg,rgba(4,26,34,.85) 38deg 62deg,transparent 62deg),
       linear-gradient(180deg,transparent 55%,rgba(3,14,28,.92));}
   /* ===== falling snow: 3 light transform-animated layers, slow gentle drift ===== */
-  .snow{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+  .snow{position:fixed;inset:0;z-index:0;opacity:.55;pointer-events:none;overflow:hidden}
   .snow i{position:absolute;left:-40px;right:-40px;bottom:0;display:block;
     background-repeat:repeat;will-change:transform}
   .snow i:nth-child(1){opacity:.55;background-size:260px 260px;
@@ -276,8 +276,7 @@
   .btn:active{transform:scale(.97)}
   .sim{width:100%;margin-top:9px;min-height:37px;border-radius:12px;font-weight:700;font-size:12.5px;
     color:var(--muted);border:1.5px dashed var(--line2);background:rgba(5,16,32,.5)}
-
-background:linear-gradient(160deg,var(--card2),var(--card));
+  .scard{background:linear-gradient(160deg,var(--card2),var(--card));
     border:1.5px solid var(--line2);border-radius:18px;padding:16px;margin-top:11px}
   .scard h3{margin:0 0 5px;font-size:15.5px;font-weight:800}
   .scard p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55}
@@ -314,18 +313,7 @@ background:linear-gradient(160deg,var(--card2),var(--card));
   nav .badge{position:absolute;top:5px;right:calc(50% - 24px);background:var(--red);color:#fff;
     font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
 
-  /* snow piled on top of cards (Aether Proxy style, MD 2026-12-27) */
-  .panel,.hero,.scard,.rcard,.ncard,.crow,.lockbar{position:relative}
-  .scard{padding-top:24px}
-  .panel::after,.scard::after,.rcard::after,.ncard::after,.crow::after,.lockbar::after{
-    content:"";position:absolute;left:6px;right:6px;top:-7px;height:10px;pointer-events:none;z-index:1;
-    background:
-      radial-gradient(ellipse 46px 11px at 12% 100%,#fff 62%,transparent 63%),
-      radial-gradient(ellipse 64px 13px at 38% 100%,#f4faff 62%,transparent 63%),
-      radial-gradient(ellipse 52px 11px at 66% 100%,#fff 62%,transparent 63%),
-      radial-gradient(ellipse 40px 10px at 90% 100%,#eef7ff 62%,transparent 63%);
-    filter:drop-shadow(0 2px 2px rgba(160,200,240,.45))}
-  .hero{box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 0 4px rgba(232,185,62,.10),inset 0 7px 0 #fff}
+  /* clean cards: no snow pile on card edges (Boss 2026-12-27) */
   .soundbtn{margin-left:auto;flex:none;display:flex;align-items:center;gap:7px;min-height:44px;
     padding:8px 13px;border-radius:99px;font-weight:800;font-size:13px;color:#ffd97a;
     background:linear-gradient(145deg,rgba(38,32,20,.9),rgba(14,32,56,.9));
