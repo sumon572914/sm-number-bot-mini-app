@@ -571,6 +571,8 @@
   var tg = window.Telegram && window.Telegram.WebApp;
   if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
   function haptic(){ if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.impactOccurred("light"); }catch(e){} } }
+  /* $ helper must exist before wallet handlers below bind at load */
+  var $ = function(id){ return document.getElementById(id); };
 
   /* ===== Backend API config =====
      API_BASE খালি = demo mode. Backend deploy হলে এখানে Render URL বসান,
@@ -714,7 +716,6 @@
     mode:"live", country:null, range:null, service:"WhatsApp", numbers:[], history:[], histOtpSeen:{}, timer:null, busy:false, numCountry:null, numFlag:null
   };
 
-  var $ = function(id){ return document.getElementById(id); };
   var toastTimer = null;
   function toast(msg){
     var t = $("toast"); t.textContent = msg; t.classList.add("show");
