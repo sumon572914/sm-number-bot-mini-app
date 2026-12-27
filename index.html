@@ -316,8 +316,9 @@ background:linear-gradient(160deg,var(--card2),var(--card));
 
   /* snow piled on top of cards (Aether Proxy style, MD 2026-12-27) */
   .panel,.hero,.scard,.rcard,.ncard,.crow,.lockbar{position:relative}
+  .scard{padding-top:24px}
   .panel::after,.scard::after,.rcard::after,.ncard::after,.crow::after,.lockbar::after{
-    content:"";position:absolute;left:6px;right:6px;top:-5px;height:11px;pointer-events:none;
+    content:"";position:absolute;left:6px;right:6px;top:-7px;height:10px;pointer-events:none;z-index:1;
     background:
       radial-gradient(ellipse 46px 11px at 12% 100%,#fff 62%,transparent 63%),
       radial-gradient(ellipse 64px 13px at 38% 100%,#f4faff 62%,transparent 63%),
@@ -500,8 +501,7 @@ background:linear-gradient(160deg,var(--card2),var(--card));
     <div class="scard">
       <a class="ownerlink" href="https://t.me/Sumon572" target="_blank" rel="noopener">
         <span class="avatar" style="width:44px;height:44px">👑</span>
-        <span><b>Owner: MD Sumon</b><br><span style="color:#ffd97a;font-weight:800">@Sumon572</span>
-        <span class="bn" style="color:var(--muted);font-weight:600"> — নামে tap করলেই Owner-এর ID খুলবে</span></span>
+        <span><b>Owner: MD Sumon</b></span>
       </a>
     </div>
   </section>
